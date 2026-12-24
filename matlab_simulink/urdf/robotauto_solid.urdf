@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="robotauto_solid">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.078528 0.093945 0.0095205"
+        rpy="0 0 0" />
+      <mass
+        value="1" />
+      <inertia
+        ixx="0.00020802"
+        ixy="1.8077E-05"
+        ixz="-1.0258E-05"
+        iyy="0.00013944"
+        iyz="4.8985E-05"
+        izz="0.00023642" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotauto_solid/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotauto_solid/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="lwheel_Link">
+    <inertial>
+      <origin
+        xyz="-0.078528 0.093945 0.0095205"
+        rpy="0 0 0" />
+      <mass
+        value="0.2" />
+      <inertia
+        ixx="0.00020802"
+        ixy="1.8077E-05"
+        ixz="-1.0258E-05"
+        iyy="0.00013944"
+        iyz="4.8985E-05"
+        izz="0.00023642" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotauto_solid/meshes/lwheel_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.33333 0.33333 0.33333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotauto_solid/meshes/lwheel_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="l_motor"
+    type="continuous">
+    <origin
+      xyz="-0.059031 0.11468 -0.0809"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="lwheel_Link" />
+    <axis
+      xyz="0 -1 0" />
+  </joint>
+  <link
+    name="rwheel_Link">
+    <inertial>
+      <origin
+        xyz="-0.078528 0.093945 0.0095205"
+        rpy="0 0 0" />
+      <mass
+        value="0.2" />
+      <inertia
+        ixx="0.00020802"
+        ixy="1.8077E-05"
+        ixz="-1.0258E-05"
+        iyy="0.00013944"
+        iyz="4.8985E-05"
+        izz="0.00023642" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotauto_solid/meshes/rwheel_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.33333 0.33333 0.33333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotauto_solid/meshes/rwheel_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="r_wheel"
+    type="continuous">
+    <origin
+      xyz="-0.059031 -0.11506 -0.0809"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="rwheel_Link" />
+    <axis
+      xyz="0 1 0" />
+  </joint>
+  <link
+    name="camera_Link">
+    <inertial>
+      <origin
+        xyz="-0.078528 0.093945 0.0095205"
+        rpy="0 0 0" />
+      <mass
+        value="0.02" />
+      <inertia
+        ixx="0.00020802"
+        ixy="1.8077E-05"
+        ixz="-1.0258E-05"
+        iyy="0.00013944"
+        iyz="4.8985E-05"
+        izz="0.00023642" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotauto_solid/meshes/camera_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79608 0.82353 0.93725 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotauto_solid/meshes/camera_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="camera"
+    type="fixed">
+    <origin
+      xyz="0.11287 -0.0013281 0.13387"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="camera_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="caster_Link">
+    <inertial>
+      <origin
+        xyz="-0.078528 0.093945 0.0095205"
+        rpy="0 0 0" />
+      <mass
+        value="0.03" />
+      <inertia
+        ixx="0.00020802"
+        ixy="1.8077E-05"
+        ixz="-1.0258E-05"
+        iyy="0.00013944"
+        iyz="4.8985E-05"
+        izz="0.00023642" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotauto_solid/meshes/caster_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotauto_solid/meshes/caster_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="caster"
+    type="fixed">
+    <origin
+      xyz="0.095869 0.00018674 -0.10706"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="caster_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="ulrright_Link">
+    <inertial>
+      <origin
+        xyz="-0.078528 0.093945 0.0095205"
+        rpy="0 0 0" />
+      <mass
+        value="0.03" />
+      <inertia
+        ixx="0.00020802"
+        ixy="1.8077E-05"
+        ixz="-1.0258E-05"
+        iyy="0.00013944"
+        iyz="4.8985E-05"
+        izz="0.00023642" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotauto_solid/meshes/ulrright_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.74902 0.74902 0.74902 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotauto_solid/meshes/ulrright_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="ultra_r"
+    type="fixed">
+    <origin
+      xyz="0.12765 -0.063649 -0.016293"
+      rpy="0 0 -0.7854" />
+    <parent
+      link="base_link" />
+    <child
+      link="ulrright_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="ultraleft_Link">
+    <inertial>
+      <origin
+        xyz="-0.078528 0.093945 0.0095205"
+        rpy="0 0 0" />
+      <mass
+        value="0.03" />
+      <inertia
+        ixx="0.00020802"
+        ixy="1.8077E-05"
+        ixz="-1.0258E-05"
+        iyy="0.00013944"
+        iyz="4.8985E-05"
+        izz="0.00023642" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotauto_solid/meshes/ultraleft_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.74902 0.74902 0.74902 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotauto_solid/meshes/ultraleft_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="ultra_left"
+    type="fixed">
+    <origin
+      xyz="0.12975 0.064275 -0.016293"
+      rpy="0 0 0.7854" />
+    <parent
+      link="base_link" />
+    <child
+      link="ultraleft_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="ultramiddle_Link">
+    <inertial>
+      <origin
+        xyz="-0.078528 0.093945 0.0095205"
+        rpy="0 0 0" />
+      <mass
+        value="0.03" />
+      <inertia
+        ixx="0.00020802"
+        ixy="1.8077E-05"
+        ixz="-1.0258E-05"
+        iyy="0.00013944"
+        iyz="4.8985E-05"
+        izz="0.00023642" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotauto_solid/meshes/ultramiddle_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.74902 0.74902 0.74902 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotauto_solid/meshes/ultramiddle_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="ultramiddle"
+    type="fixed">
+    <origin
+      xyz="0.1399 0.0022119 -0.016293"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="ultramiddle_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+</robot>
