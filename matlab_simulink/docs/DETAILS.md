@@ -1,6 +1,6 @@
 # Technical details
 
-How the MATLAB/Simulink simulation works: settings, results, equations, noise and filters. To run it, see the [main README](../../README.md).
+How the MATLAB/Simulink simulation works: settings, results, equations, noise and filters. To run it, see the [MATLAB/Simulink guide](../README.md).
 
 ## 1. Demo Switches (`ra_params.m`)
 
