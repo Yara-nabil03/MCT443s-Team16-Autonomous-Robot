@@ -1,0 +1,540 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="lane_task2">
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu" />
+    <light name="sun" type="directional">
+      <direction>-0.4 0.2 -1</direction>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+    </light>
+    <model name="track">
+      <static>true</static>
+      <link name="ground">
+        <collision name="floor_collision">
+          <pose>5 0 -0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>16 4 0.05</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="floor_visual">
+          <pose>5 0 -0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>16 4 0.05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.70 0.70 0.70 1</ambient>
+            <diffuse>0.70 0.70 0.70 1</diffuse>
+          </material>
+        </visual>
+        <visual name="left_tape">
+          <pose>5 0.2 0.0005 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>10 0.018 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.01 0.01 0.01 1</ambient>
+            <diffuse>0.01 0.01 0.01 1</diffuse>
+          </material>
+        </visual>
+        <visual name="right_tape">
+          <pose>5 -0.2 0.0005 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>10 0.018 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.01 0.01 0.01 1</ambient>
+            <diffuse>0.01 0.01 0.01 1</diffuse>
+          </material>
+        </visual>
+        <visual name="outer_left_tape">
+          <pose>5 0.6 0.0005 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>10 0.018 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.01 0.01 0.01 1</ambient>
+            <diffuse>0.01 0.01 0.01 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="robotauto_solid">
+      <link name="base_link">
+        <inertial>
+          <pose>0.014866161959545141 -9.2197142857142875e-05 -0.002254142857142856 0 0 0</pose>
+          <mass>1.1200000000000001</mass>
+          <inertia>
+            <ixx>0.0015148480774529089</ixx>
+            <ixy>3.8723927310168419e-05</ixy>
+            <ixz>0.00043953527823975498</ixz>
+            <iyy>0.0024923999382541352</iyy>
+            <iyz>0.00021932112838996871</iyz>
+            <izz>0.0027164852855127578</izz>
+          </inertia>
+        </inertial>
+        <collision name="base_link_collision">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://robotauto_solid/meshes/base_link.STL</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <friction>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <collision name="base_link_fixed_joint_lump__ultraleft_Link_collision_2">
+          <pose>0.12975 0.064274999999999999 -0.016292999999999998 0 0 0.7854000000000001</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://robotauto_solid/meshes/ultraleft_Link.STL</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <collision name="base_link_fixed_joint_lump__ulrright_Link_collision_3">
+          <pose>0.12765000000000001 -0.063648999999999997 -0.016292999999999998 0 0 -0.7854000000000001</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://robotauto_solid/meshes/ulrright_Link.STL</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <collision name="base_link_fixed_joint_lump__ultramiddle_Link_collision_4">
+          <pose>0.1399 0.0022119000000000002 -0.016292999999999998 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://robotauto_solid/meshes/ultramiddle_Link.STL</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="base_link_visual">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://robotauto_solid/meshes/view_base_link.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0 0 0 1</diffuse>
+            <ambient>0 0 0 1</ambient>
+          </material>
+        </visual>
+        <visual name="base_link_fixed_joint_lump__caster_Link_visual_1">
+          <pose>0.095868999999999996 0.00018673999999999999 -0.10706 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://robotauto_solid/meshes/view_caster_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.990199983 1 1 1</diffuse>
+            <ambient>0.990199983 1 1 1</ambient>
+          </material>
+        </visual>
+        <visual name="base_link_fixed_joint_lump__ultraleft_Link_visual_2">
+          <pose>0.12975 0.064274999999999999 -0.016292999999999998 0 0 0.7854000000000001</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://robotauto_solid/meshes/view_ultraleft_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.936275005 0.936275005 0.936275005 1</diffuse>
+            <ambient>0.936275005 0.936275005 0.936275005 1</ambient>
+          </material>
+        </visual>
+        <visual name="base_link_fixed_joint_lump__ulrright_Link_visual_3">
+          <pose>0.12765000000000001 -0.063648999999999997 -0.016292999999999998 0 0 -0.7854000000000001</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://robotauto_solid/meshes/view_ulrright_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.936275005 0.936275005 0.936275005 1</diffuse>
+            <ambient>0.936275005 0.936275005 0.936275005 1</ambient>
+          </material>
+        </visual>
+        <visual name="base_link_fixed_joint_lump__ultramiddle_Link_visual_4">
+          <pose>0.1399 0.0022119000000000002 -0.016292999999999998 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://robotauto_solid/meshes/view_ultramiddle_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.936275005 0.936275005 0.936275005 1</diffuse>
+            <ambient>0.936275005 0.936275005 0.936275005 1</ambient>
+          </material>
+        </visual>
+        <sensor name="chassis_imu" type="imu">
+          <always_on>true</always_on>
+          <update_rate>30</update_rate>
+          <topic>/imu/data</topic>
+          <imu />
+        </sensor>
+        <sensor name="front_center_range" type="gpu_lidar">
+          <pose>0.1399 0.0022119000000000002 -0.016292999999999998 0 0 0</pose>
+          <topic>/front_center/scan</topic>
+          <always_on>true</always_on>
+          <update_rate>10</update_rate>
+          <lidar>
+            <scan>
+              <horizontal>
+                <samples>9</samples>
+                <resolution>1</resolution>
+                <min_angle>-0.13</min_angle>
+                <max_angle>0.13</max_angle>
+              </horizontal>
+            </scan>
+            <range>
+              <min>0.050000000000000003</min>
+              <max>3</max>
+              <resolution>0.01</resolution>
+            </range>
+          </lidar>
+        </sensor>
+      </link>
+      <joint name="camera" type="fixed">
+        <pose relative_to="base_link">0.11287 -0.0013281 0.13386999999999999 0 0 0</pose>
+        <parent>base_link</parent>
+        <child>camera_Link</child>
+        <axis>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-inf</lower>
+            <upper>inf</upper>
+          </limit>
+        </axis>
+        <physics>
+          <ode>
+            <limit>
+              <cfm>0</cfm>
+              <erp>0.20000000000000001</erp>
+            </limit>
+          </ode>
+        </physics>
+      </joint>
+      <link name="camera_Link">
+        <pose relative_to="camera">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>-0.0074989999999999996 0.0015150000000000001 -0.0095130000000000006 0 0 0</pose>
+          <mass>0.02</mass>
+          <inertia>
+            <ixx>0.00020802</ixx>
+            <ixy>1.8077e-05</ixy>
+            <ixz>-1.0258000000000001e-05</ixz>
+            <iyy>0.00013944000000000001</iyy>
+            <iyz>4.8984999999999999e-05</iyz>
+            <izz>0.00023641999999999999</izz>
+          </inertia>
+        </inertial>
+        <collision name="camera_Link_collision">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://robotauto_solid/meshes/camera_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <friction>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="camera_Link_visual">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://robotauto_solid/meshes/view_camera_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.995100021 1 1 1</diffuse>
+            <ambient>0.995100021 1 1 1</ambient>
+          </material>
+        </visual>
+        <sensor name="lane_camera" type="camera">
+          <always_on>true</always_on>
+          <update_rate>10</update_rate>
+          <topic>/lane_camera/image</topic>
+          <camera>
+            <horizontal_fov>1.2</horizontal_fov>
+            <image>
+              <width>240</width>
+              <height>180</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.029999999999999999</near>
+              <far>10</far>
+            </clip>
+          </camera>
+        </sensor>
+      </link>
+      <joint name="l_motor" type="revolute">
+        <pose relative_to="base_link">-0.059031 0.11468 -0.0809 0 0 0</pose>
+        <parent>base_link</parent>
+        <child>lwheel_Link</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-inf</lower>
+            <upper>inf</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="lwheel_Link">
+        <pose relative_to="l_motor">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 -0.0135 0 0 0 0</pose>
+          <mass>0.20000000000000001</mass>
+          <inertia>
+            <ixx>0.00020802</ixx>
+            <ixy>1.8077e-05</ixy>
+            <ixz>-1.0258000000000001e-05</ixz>
+            <iyy>0.00013944000000000001</iyy>
+            <iyz>4.8984999999999999e-05</iyz>
+            <izz>0.00023641999999999999</izz>
+          </inertia>
+        </inertial>
+        <collision name="lwheel_Link_collision">
+          <pose>0 -0.0135 0 1.57079633 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.034</radius>
+              <length>0.027</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="lwheel_Link_visual">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://robotauto_solid/meshes/view_lwheel_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.416662514 0.416662514 0.416662514 1</diffuse>
+            <ambient>0.416662514 0.416662514 0.416662514 1</ambient>
+          </material>
+        </visual>
+      </link>
+      <joint name="r_wheel" type="revolute">
+        <pose relative_to="base_link">-0.059031 -0.11506 -0.0809 0 0 0</pose>
+        <parent>base_link</parent>
+        <child>rwheel_Link</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-inf</lower>
+            <upper>inf</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="rwheel_Link">
+        <pose relative_to="r_wheel">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0.0135 0 0 0 0</pose>
+          <mass>0.20000000000000001</mass>
+          <inertia>
+            <ixx>0.00020802</ixx>
+            <ixy>1.8077e-05</ixy>
+            <ixz>-1.0258000000000001e-05</ixz>
+            <iyy>0.00013944000000000001</iyy>
+            <iyz>4.8984999999999999e-05</iyz>
+            <izz>0.00023641999999999999</izz>
+          </inertia>
+        </inertial>
+        <collision name="rwheel_Link_collision">
+          <pose>0 0.0135 0 1.57079633 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.034</radius>
+              <length>0.027</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="rwheel_Link_visual">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://robotauto_solid/meshes/view_rwheel_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.416662514 0.416662514 0.416662514 1</diffuse>
+            <ambient>0.416662514 0.416662514 0.416662514 1</ambient>
+          </material>
+        </visual>
+      </link>
+      <plugin name="gz::sim::systems::DiffDrive" filename="gz-sim-diff-drive-system">
+        <left_joint>l_motor</left_joint>
+        <right_joint>r_wheel</right_joint>
+        <wheel_separation>0.203</wheel_separation>
+        <wheel_radius>0.034</wheel_radius>
+        <topic>/cmd_vel</topic>
+        <odom_topic>/odom</odom_topic>
+        <odom_publish_frequency>20</odom_publish_frequency>
+        <frame_id>odom</frame_id>
+        <child_frame_id>base_link</child_frame_id>
+      </plugin>
+      <frame name="caster" attached_to="base_link">
+        <pose>0.095868999999999996 0.00018673999999999999 -0.10706 0 0 0</pose>
+      </frame>
+      <frame name="caster_Link" attached_to="caster">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <frame name="ultra_left" attached_to="base_link">
+        <pose>0.12975 0.064274999999999999 -0.016292999999999998 0 0 0.7854000000000001</pose>
+      </frame>
+      <frame name="ultraleft_Link" attached_to="ultra_left">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <frame name="ultra_r" attached_to="base_link">
+        <pose>0.12765000000000001 -0.063648999999999997 -0.016292999999999998 0 0 -0.7854000000000001</pose>
+      </frame>
+      <frame name="ulrright_Link" attached_to="ultra_r">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <frame name="ultramiddle" attached_to="base_link">
+        <pose>0.1399 0.0022119000000000002 -0.016292999999999998 0 0 0</pose>
+      </frame>
+      <frame name="ultramiddle_Link" attached_to="ultramiddle">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <pose>0.28 0 0.115 0 0 0</pose>
+      <link name="rolling_caster">
+        <pose relative_to="base_link">
+        0.095869 0.00018674 -0.10706 0 0 0
+    </pose>
+        <inertial>
+          <mass>0.005</mass>
+          <inertia>
+            <ixx>1.28e-7</ixx>
+            <iyy>1.28e-7</iyy>
+            <izz>1.28e-7</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="caster_collision">
+          <geometry>
+            <sphere>
+              <radius>0.008</radius>
+            </sphere>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.01</mu>
+                <mu2>0.01</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <joint name="caster_ball_joint" type="ball">
+        <parent>base_link</parent>
+        <child>rolling_caster</child>
+      </joint>
+    </model>
+    <model name="obstacle_1">
+      <static>true</static>
+      <pose>4 0 0.13 0 0 0</pose>
+      <link name="body">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.22 0.18 0.26</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.5 0.22 1</ambient>
+            <diffuse>0.8 0.5 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.22 0.18 0.26</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="obstacle_2">
+      <static>true</static>
+      <pose>8 0.4 0.13 0 0 0</pose>
+      <link name="body">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.22 0.18 0.26</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.5 0.22 1</ambient>
+            <diffuse>0.8 0.5 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.22 0.18 0.26</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+  </world>
+</sdf>

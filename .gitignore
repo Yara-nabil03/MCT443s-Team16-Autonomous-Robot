@@ -4,3 +4,10 @@ slprj/
 *.asv
 *.autosave
 *.m~
+
+# ROS 2 / Python temporary files
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+__pycache__/
+*.pyc

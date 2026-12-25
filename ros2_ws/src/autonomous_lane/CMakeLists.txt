@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.8)
+project(autonomous_lane)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY launch control worlds assets baseline DESTINATION share/${PROJECT_NAME} PATTERN "__pycache__" EXCLUDE)
+install(FILES README.md DESTINATION share/${PROJECT_NAME})
+ament_package()

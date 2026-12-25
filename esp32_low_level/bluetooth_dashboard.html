@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCT443s AMR — Bluetooth Dashboard</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  body { margin: 0; padding: 16px; background: var(--bg); color: var(--text); }
+  .wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 14px; }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px;
+  }
+  h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.3px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+    font-size: 0.82rem; font-weight: 600; background: #0b1220; border: 1px solid var(--border);
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); }
+  .dot.on { background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+  .btn {
+    border: 1px solid var(--border); border-radius: 9px; padding: 10px 16px; font-weight: 600;
+    cursor: pointer; background: #0f172a; color: var(--text); transition: transform .06s, opacity .15s;
+    user-select: none; touch-action: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: #0284c7; border-color: #38bdf8; }
+  .btn-green { background: #15803d; border-color: #22c55e; }
+  .btn-amber { background: #b45309; border-color: #f59e0b; }
+  .btn-red { background: #b91c1c; border-color: #ef4444; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+  }
+  .card h2 { margin: 0 0 12px 0; font-size: 0.95rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; }
+  .metric {
+    background: #0b1220; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+  }
+  .metric .k { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; }
+  .metric .v { font-size: 1.25rem; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
+
+  .bar-bg { height: 10px; border-radius: 999px; background: #0b1220; overflow: hidden; margin-top: 8px; border: 1px solid var(--border); }
+  .bar-fill { height: 100%; width: 100%; background: var(--green); transition: width .12s, background .12s; }
+
+  .actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .actions .full { grid-column: 1 / -1; }
+
+  .dpad {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 260px; margin: 10px auto;
+  }
+  .dpad .btn { padding: 16px 8px; font-size: 1rem; }
+  .slider-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 0.85rem; color: var(--muted); }
+  .slider-row input { flex: 1; }
+
+  .log {
+    height: 170px; overflow-y: auto; background: #0b1220; border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px; font-family: ui-monospace, Consolas, monospace; font-size: 0.78rem;
+    white-space: pre-wrap; color: #cbd5e1;
+  }
+  .cmd-row { display: flex; gap: 8px; margin-top: 8px; }
+  .cmd-row input {
+    flex: 1; background: #0b1220; border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text); padding: 8px 10px; font-family: ui-monospace, Consolas, monospace;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>MCT443s Autonomous Robot — Bluetooth Dashboard</h1>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:2px;">ESP32 BLE Nordic UART (<code>MCT443s-AMR</code>) &middot; Open in Chrome or Edge</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="badge"><span id="connDot" class="dot"></span><span id="connText">Disconnected</span></span>
+      <span class="badge" id="stateBadge">IDLE</span>
+      <button id="btnConnect" class="btn btn-primary">Connect Bluetooth</button>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2>Live Telemetry</h2>
+    <div class="metrics">
+      <div class="metric"><div class="k">X Position</div><div class="v" id="mX">0.00 m</div></div>
+      <div class="metric"><div class="k">Y Position</div><div class="v" id="mY">0.00 m</div></div>
+      <div class="metric"><div class="k">Heading &theta;</div><div class="v" id="mTh">0.0&deg;</div></div>
+      <div class="metric"><div class="k">Speed (meas/cmd)</div><div class="v" id="mV">0.00 / 0.00</div></div>
+      <div class="metric"><div class="k">Ultrasonic</div><div class="v" id="mUs">Clear</div></div>
+      <div class="metric"><div class="k">Battery</div><div class="v" id="mBat">0.00 V</div></div>
+      <div class="metric"><div class="k">PWM (L / R)</div><div class="v" id="mPwm">0 / 0</div></div>
+      <div class="metric"><div class="k">Faults (I2C/Trk)</div><div class="v" id="mFault">0 / 0</div></div>
+    </div>
+    <div class="bar-bg"><div id="usBar" class="bar-fill"></div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Autonomous Tasks &amp; Safety</h2>
+      <div class="actions">
+        <button class="btn btn-green" onclick="sendCmd('GO1')">Start Task 1 (10m)</button>
+        <button class="btn btn-green" onclick="sendCmd('GO2')">Start Task 2 (Avoid)</button>
+        <button class="btn btn-amber" onclick="sendCmd('CAL')">Calibrate IMU</button>
+        <button class="btn" onclick="sendCmd('ZERO')">Zero Odometry</button>
+        <button class="btn btn-red full" style="padding:14px;font-size:1.05rem;" onclick="emergencyStop()">EMERGENCY STOP</button>
+      </div>
+      <div style="font-size:0.78rem;color:var(--muted);margin-top:10px;">
+        Substate: <strong id="mSub" style="color:var(--text);">IDLE</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Manual Bluetooth Drive (Hold or WASD)</h2>
+      <div class="dpad">
+        <div></div>
+        <button class="btn btn-primary" data-dir="fwd">&#9650; FWD</button>
+        <div></div>
+        <button class="btn btn-primary" data-dir="left">&#9664; LEFT</button>
+        <button class="btn btn-red" onclick="emergencyStop()">STOP</button>
+        <button class="btn btn-primary" data-dir="right">RIGHT &#9654;</button>
+        <div></div>
+        <button class="btn btn-primary" data-dir="back">&#9660; REV</button>
+        <div></div>
+      </div>
+      <div class="slider-row">
+        <span>Speed:</span>
+        <input id="speedSlider" type="range" min="0.15" max="0.55" step="0.05" value="0.35">
+        <strong id="speedVal" style="color:var(--text);width:66px;text-align:right;">0.35 m/s</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Console</h2>
+    <div id="log" class="log">Ready. Click "Connect Bluetooth" and select "MCT443s-AMR".\n</div>
+    <div class="cmd-row">
+      <input id="cmdInput" type="text" placeholder="Type command (e.g. STATUS, GO1, GO2, STOP, CAL)..." onkeydown="if(event.key==='Enter')sendInput()">
+      <button class="btn btn-primary" onclick="sendInput()">Send</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const NUS_SERVICE = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
+const NUS_RX      = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';
+const NUS_TX      = '6e400003-b5a3-f393-e0a9-e50e24dcca9e';
+
+let device = null, rxChar = null, txChar = null;
+let rxBuffer = '';
+let driveTimer = null;
+let activeDir = null;
+let writeBusy = false;
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+
+const el = id => document.getElementById(id);
+
+function appendLog(line) {
+  const box = el('log');
+  box.textContent += line + '\n';
+  if (box.textContent.length > 12000) box.textContent = box.textContent.slice(-8000);
+  box.scrollTop = box.scrollHeight;
+}
+
+function setConnected(on) {
+  el('connDot').classList.toggle('on', on);
+  el('connText').textContent = on ? 'Connected' : 'Disconnected';
+  el('btnConnect').textContent = on ? 'Disconnect' : 'Connect Bluetooth';
+}
+
+async function toggleConnect() {
+  if (device && device.gatt.connected) {
+    device.gatt.disconnect();
+    return;
+  }
+  if (!navigator.bluetooth) {
+    alert('Web Bluetooth is not supported in this browser. Use Google Chrome or Microsoft Edge.');
+    return;
+  }
+  try {
+    appendLog('[BLE] Scanning for MCT443s-AMR...');
+    device = await navigator.bluetooth.requestDevice({
+      filters: [{ namePrefix: 'MCT443s' }, { services: [NUS_SERVICE] }],
+      optionalServices: [NUS_SERVICE]
+    });
+    device.addEventListener('gattserverdisconnected', () => {
+      stopManualDrive();
+      setConnected(false);
+      appendLog('[BLE] Disconnected.');
+    });
+    const server = await device.gatt.connect();
+    const service = await server.getPrimaryService(NUS_SERVICE);
+    rxChar = await service.getCharacteristic(NUS_RX);
+    txChar = await service.getCharacteristic(NUS_TX);
+    await txChar.startNotifications();
+    txChar.addEventListener('characteristicvaluechanged', onNotify);
+    setConnected(true);
+    appendLog('[BLE] Connected to ' + (device.name || 'ESP32'));
+  } catch (err) {
+    appendLog('[BLE] Error: ' + err.message);
+  }
+}
+
+el('btnConnect').addEventListener('click', toggleConnect);
+
+function onNotify(event) {
+  rxBuffer += decoder.decode(event.target.value);
+  const parts = rxBuffer.split('\n');
+  rxBuffer = parts.pop();
+  for (const raw of parts) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (line.startsWith('TEL,')) {
+      parseTelemetry(line);
+    } else {
+      appendLog(line);
+    }
+  }
+}
+
+function parseTelemetry(line) {
+  // TEL,mode,substate,x,y,th,v_meas,v_cmd,w_cmd,us,bat,pwm_l,pwm_r,i2c_f,trk_f
+  const p = line.split(',');
+  if (p.length < 15) return;
+  const [, mode, sub, x, y, th, vm, vc, , us, bat, pl, pr, i2cf, trkf] = p;
+  el('stateBadge').textContent = mode;
+  el('mSub').textContent = sub;
+  el('mX').textContent = `${x} m`;
+  el('mY').textContent = `${y} m`;
+  el('mTh').textContent = `${th}\u00B0`;
+  el('mV').textContent = `${vm} / ${vc}`;
+  el('mBat').textContent = `${bat} V`;
+  el('mPwm').textContent = `${pl} / ${pr}`;
+  el('mFault').textContent = `${i2cf} / ${trkf}`;
+  el('mFault').style.color = (i2cf === '1' || trkf === '1') ? 'var(--red)' : 'var(--green)';
+
+  const usNum = parseFloat(us);
+  const bar = el('usBar');
+  if (usNum >= 9.0) {
+    el('mUs').textContent = 'Clear';
+    bar.style.width = '100%';
+    bar.style.background = 'var(--green)';
+  } else {
+    el('mUs').textContent = `${usNum.toFixed(2)} m`;
+    const pct = Math.max(5, Math.min(100, (usNum / 2.0) * 100));
+    bar.style.width = pct + '%';
+    bar.style.background = usNum < 0.30 ? 'var(--red)' : (usNum < 1.25 ? 'var(--amber)' : 'var(--green)');
+  }
+}
+
+async function sendCmd(cmd) {
+  if (!rxChar || !device || !device.gatt.connected) {
+    appendLog('[WARN] Not connected to Bluetooth.');
+    return;
+  }
+  if (writeBusy) return;
+  writeBusy = true;
+  try {
+    await rxChar.writeValueWithoutResponse(encoder.encode(cmd + '\n'));
+    if (!cmd.startsWith('DRIVE,')) appendLog('> ' + cmd);
+  } catch (err) {
+    try {
+      await rxChar.writeValue(encoder.encode(cmd + '\n'));
+    } catch (e2) {
+      appendLog('[BLE] Write failed: ' + e2.message);
+    }
+  } finally {
+    writeBusy = false;
+  }
+}
+
+function sendInput() {
+  const inp = el('cmdInput');
+  const txt = inp.value.trim();
+  if (txt) {
+    sendCmd(txt);
+    inp.value = '';
+  }
+}
+
+function emergencyStop() {
+  stopManualDrive();
+  sendCmd('STOP');
+}
+
+function getDriveTwist(dir) {
+  const spd = parseFloat(el('speedSlider').value);
+  const turn = 1.4;
+  if (dir === 'fwd')   return [spd, 0.0];
+  if (dir === 'back')  return [-spd, 0.0];
+  if (dir === 'left')  return [0.0, turn];
+  if (dir === 'right') return [0.0, -turn];
+  return [0.0, 0.0];
+}
+
+function startManualDrive(dir) {
+  activeDir = dir;
+  const tick = () => {
+    if (!activeDir) return;
+    const [v, w] = getDriveTwist(activeDir);
+    sendCmd(`DRIVE,${v.toFixed(2)},${w.toFixed(2)}`);
+  };
+  tick();
+  if (driveTimer) clearInterval(driveTimer);
+  driveTimer = setInterval(tick, 150);
+}
+
+function stopManualDrive() {
+  if (driveTimer) { clearInterval(driveTimer); driveTimer = null; }
+  if (activeDir) {
+    activeDir = null;
+    sendCmd('DRIVE,0.00,0.00');
+  }
+}
+
+document.querySelectorAll('[data-dir]').forEach(btn => {
+  const dir = btn.dataset.dir;
+  btn.addEventListener('pointerdown', e => { e.preventDefault(); startManualDrive(dir); });
+  btn.addEventListener('pointerup', stopManualDrive);
+  btn.addEventListener('pointerleave', stopManualDrive);
+  btn.addEventListener('pointercancel', stopManualDrive);
+});
+
+el('speedSlider').addEventListener('input', e => {
+  el('speedVal').textContent = parseFloat(e.target.value).toFixed(2) + ' m/s';
+});
+
+const keyMap = { w: 'fwd', ArrowUp: 'fwd', s: 'back', ArrowDown: 'back', a: 'left', ArrowLeft: 'left', d: 'right', ArrowRight: 'right' };
+window.addEventListener('keydown', e => {
+  if (document.activeElement === el('cmdInput')) return;
+  if (e.code === 'Space') { e.preventDefault(); emergencyStop(); return; }
+  const dir = keyMap[e.key];
+  if (dir && activeDir !== dir) { e.preventDefault(); startManualDrive(dir); }
+});
+window.addEventListener('keyup', e => {
+  const dir = keyMap[e.key];
+  if (dir && activeDir === dir) stopManualDrive();
+});
+</script>
+</body>
+</html>
