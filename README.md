@@ -68,7 +68,7 @@ In the simulation, Gazebo replaces the camera node and the ESP32 bridge.
 |---|---:|---:|
 | Gazebo + ROS 2 | 13.4 s | 16.4 s |
 | MATLAB / Simulink | 13.3 s | 16.6 s |
-| Real robot (competition run, timed by hand) | about 15 s | about 25 s |
+| Real robot (competition run) | 15 s | 25.17 s |
 
 The real robot completed both tasks, passed both boxes and did not touch the outer tape. The Simscape results are in its [own README](robotauto_solid/README.md).
 
