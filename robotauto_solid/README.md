@@ -1,6 +1,6 @@
-# MATLAB/Simulink simulation
+# Simscape Multibody simulation
 
-This is the optional MATLAB/Simulink part of the project (Section 5.7 of the project description). It simulates our differential-drive robot in both tasks, with sensor noise and filters. For the whole project, see the [main README](../README.md).
+This is the 3D simulation in the optional MATLAB/Simulink part of the project (Section 5.7 of the project description). It simulates our differential-drive robot in both tasks, with sensor noise and filters. For the whole project, see the [main README](../README.md).
 
 | Task 1 – Lane following | Task 2 – Obstacle avoidance |
 |---|---|
@@ -28,7 +28,7 @@ ra_check_lane(T.t, [T.X T.Y T.theta], p, c);
 
 ### Quick simulation (MATLAB only)
 
-In MATLAB, go to the `matlab_simulink` folder and type:
+In MATLAB, go to the `robotauto_solid` folder and type:
 
 ```matlab
 addpath('matlab')
@@ -60,12 +60,14 @@ Equations, settings and noise values are in [docs/DETAILS.md](docs/DETAILS.md).
 | 1 | 12.70 s | 0 | 0 |
 | 2 | 15.18 s | 0 | 0 |
 
+The driving time starts when the robot starts to move. On the simulation clock, which also counts the first 0.6 s of standing still for the gyro calibration, the robot crosses the 10 m line at 12.96 s in Task 1 and at 15.44 s in Task 2.
+
 These are simulation results. The driving speeds were tuned to match our ROS 2 simulation times.
 
 ## Folders
 
 ```
-matlab_simulink/
+robotauto_solid/
   robotauto_sim2.slx   3D Simulink model
   matlab/              settings, controller, sensors, filters and plots
   meshes/, urdf/       robot shape exported from SolidWorks

@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCT443s Autonomous Car — MATLAB &amp; Simulink Complete Guide</title>
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --surface-2: #f0f4fa;
+    --border: #dce3ee;
+    --text: #162032;
+    --muted: #55657d;
+    --accent: #1d5fd6;
+    --accent-soft: #e8f0fe;
+    --green: #14804a;
+    --green-soft: #e6f6ee;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --purple: #6d28d9;
+    --purple-soft: #f3e8ff;
+    --red: #b91c1c;
+    --red-soft: #fee2e2;
+    --code-bg: #eef2f8;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0f1521;
+    --surface: #172031;
+    --surface-2: #1e293d;
+    --border: #2c3b55;
+    --text: #e8eef7;
+    --muted: #98a9c4;
+    --accent: #60a5fa;
+    --accent-soft: #1b2e4d;
+    --green: #34d399;
+    --green-soft: #13342a;
+    --amber: #fbbf24;
+    --amber-soft: #3a2b12;
+    --purple: #c084fc;
+    --purple-soft: #2e1d47;
+    --red: #f87171;
+    --red-soft: #3d181b;
+    --code-bg: #1f2b40;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    font-size: 14.5px;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+  }
+  /* Sidebar Navigation */
+  aside.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--accent);
+    letter-spacing: -0.2px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand small {
+    display: block;
+    font-weight: 500;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .toc { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 3px; }
+  .toc a {
+    display: block;
+    padding: 7px 10px;
+    border-radius: 7px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .toc a:hover, .toc a.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .toc .sub { padding-left: 20px; font-size: 12px; }
+  .sidebar-actions {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover { opacity: 0.92; color: #fff; }
+
+  /* Main Content */
+  main {
+    padding: 28px 40px 60px;
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .hero {
+    background: linear-gradient(135deg, #163a7d 0%, #1d5fd6 55%, #0e7490 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .hero .pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin-bottom: 8px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.2; }
+  .hero p { margin: 0; opacity: 0.92; font-size: 14px; max-width: 820px; }
+  .hero code { background: rgba(255,255,255,0.22); color: #ffffff; padding: 1.5px 6px; border-radius: 5px; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+    box-shadow: var(--shadow);
+  }
+  .kpi .k-val { font-size: 20px; font-weight: 800; color: var(--accent); line-height: 1.15; }
+  .kpi .k-lbl { font-size: 11.5px; color: var(--muted); margin-top: 3px; font-weight: 600; }
+  .kpi.green .k-val { color: var(--green); }
+  .kpi.purple .k-val { color: var(--purple); }
+
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+  h2 {
+    margin: 0 0 14px;
+    font-size: 19px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 2px solid var(--accent-soft);
+    padding-bottom: 8px;
+  }
+  h2 .sec-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  h3 { margin: 18px 0 8px; font-size: 15.5px; color: var(--text); }
+  p { margin: 0 0 10px; }
+  code {
+    font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+    background: var(--code-bg);
+    padding: 1.5px 5px;
+    border-radius: 5px;
+    font-size: 12.8px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+  .b-m { background: var(--accent-soft); color: var(--accent); }
+  .b-slx { background: var(--purple-soft); color: var(--purple); }
+  .b-md { background: var(--amber-soft); color: var(--amber); }
+  .b-pass { background: var(--green-soft); color: var(--green); }
+  .b-rate { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px;
+    font-size: 13px;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-2);
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: var(--muted);
+  }
+  tr:hover td { background: var(--surface-2); }
+
+  /* Diagram containers */
+  .diagram-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin: 14px 0;
+    overflow-x: auto;
+  }
+  .diagram-box svg {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+  }
+  .diagram-caption {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 8px;
+    font-style: italic;
+  }
+  .svg-clickable { cursor: pointer; transition: filter 0.15s, opacity 0.15s; }
+  .svg-clickable:hover { filter: brightness(0.95) drop-shadow(0 2px 6px rgba(29,95,214,0.35)); }
+  .svg-selected rect, .svg-selected ellipse { stroke-width: 3 !important; stroke: #f59e0b !important; }
+
+  .inspector {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .inspector strong { color: var(--accent); }
+
+  /* Search & Step Accordions */
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13.5px;
+  }
+  .step-card {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .step-header {
+    padding: 12px 16px;
+    background: var(--surface-2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    user-select: none;
+  }
+  .step-header:hover { filter: brightness(0.98); }
+  .step-title {
+    font-weight: 700;
+    font-size: 14.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .step-num {
+    background: var(--accent);
+    color: #fff;
+    padding: 2px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .step-chev { font-weight: 800; color: var(--muted); transition: transform 0.2s; }
+  .step-card.open .step-chev { transform: rotate(90deg); }
+  .step-body {
+    padding: 16px 18px;
+    display: none;
+    border-top: 1px solid var(--border);
+  }
+  .step-card.open .step-body { display: block; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .info-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px 14px;
+  }
+  .info-box h4 {
+    margin: 0 0 6px;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--accent);
+  }
+  .info-box ul { margin: 0; padding-left: 18px; }
+  .info-box li { margin-bottom: 4px; font-size: 13px; }
+  .formula {
+    background: var(--code-bg);
+    border-left: 3px solid var(--accent);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 12.5px;
+    margin: 8px 0;
+    overflow-x: auto;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .tab-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Interactive Replay Canvas */
+  .replay-panel {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 14px 0;
+  }
+  .replay-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .replay-controls input[type="range"] { flex: 1; min-width: 180px; }
+  .telemetry-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .tel-cell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  .tel-cell b { display: block; font-size: 13.5px; color: var(--accent); }
+
+  /* Bar comparison */
+  .bar-row { display: grid; grid-template-columns: 165px 1fr 70px; gap: 10px; align-items: center; margin: 7px 0; font-size: 13px; }
+  .bar-track { height: 14px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  .callout {
+    background: var(--green-soft);
+    border-left: 4px solid var(--green);
+    padding: 11px 14px;
+    border-radius: 8px;
+    margin: 12px 0;
+    font-size: 13.2px;
+  }
+  .callout.amber {
+    background: var(--amber-soft);
+    border-left-color: var(--amber);
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    aside.sidebar { display: none; }
+    main { padding: 18px 16px 40px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; }
+    .telemetry-strip { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Print / PDF Stylesheet */
+  @page {
+    size: A4 portrait;
+    margin: 12mm 12mm 14mm 12mm;
+  }
+  @media print {
+    :root, [data-theme="dark"] {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f4f6fa;
+      --border: #cfd8e6;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #1d4ed8;
+      --accent-soft: #e8f0fe;
+      --code-bg: #f1f5f9;
+      --shadow: none;
+    }
+    body { font-size: 10.5pt; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .layout { display: block; }
+    aside.sidebar, .toolbar, .tabs, .replay-controls, .no-print { display: none !important; }
+    main { padding: 0; max-width: 100%; }
+    .hero { padding: 18px 22px; margin-bottom: 14px; border-radius: 10px; }
+    .hero h1 { font-size: 19pt; }
+    .kpi-grid { grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 12px; }
+    .two-col { grid-template-columns: 1fr 1fr !important; gap: 10px; }
+    .telemetry-strip { grid-template-columns: repeat(5, 1fr) !important; gap: 6px; }
+    .kpi { padding: 8px 10px; }
+    .kpi .k-val { font-size: 14pt; }
+    section { padding: 13px 15px; margin-bottom: 12px; border-radius: 8px; box-shadow: none; }
+    .step-card { break-inside: avoid; margin-bottom: 9px; }
+    .step-card .step-body { display: block !important; padding: 10px 12px; }
+    .step-chev { display: none; }
+    .tab-panel { display: block !important; margin-bottom: 12px; break-inside: avoid; }
+    .print-tab-heading { display: block !important; break-after: avoid; }
+    .diagram-box, table, .callout, .info-box, .replay-panel, .keep-together { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+    .inspector { display: none; }
+  }
+  .print-tab-heading { display: none; font-weight: 800; color: var(--accent); margin: 12px 0 6px; font-size: 14.5px; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      MCT443s Autonomous Car
+      <small>MATLAB &amp; Simulink Bonus Guide</small>
+    </div>
+    <ul class="toc" id="tocList">
+      <li><a href="#sec1">1. File Types Created</a></li>
+      <li><a href="#sec2">2. Mind Map &amp; Dataflow</a></li>
+      <li><a href="#sec3">3. Step-by-Step Build (1–8)</a></li>
+      <li><a href="#replay-sec" class="sub">Interactive Track Replay</a></li>
+      <li><a href="#sec4">4. Simulink Block Reference</a></li>
+      <li><a href="#sec4-table" class="sub">Every Subsystem &amp; Block</a></li>
+      <li><a href="#sec5">5. Comparison Tables</a></li>
+      <li><a href="#sec5-triggers" class="sub">Obstacle Trigger Analysis</a></li>
+      <li><a href="#sec5-parity" class="sub">ROS 2 Parity Table</a></li>
+    </ul>
+    <div class="sidebar-actions">
+      <button class="btn" id="themeBtn" onclick="toggleTheme()">Toggle Dark / Light</button>
+      <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <span class="pill">MCT443s DESIGN OF AUTONOMOUS SYSTEMS · SECTION 5.7 BONUS</span>
+      <h1>MATLAB &amp; Simulink Simulation — Complete Technical Guide</h1>
+      <p>Full step-by-step engineering breakdown of how the ROS 2 Jazzy / Gazebo Harmonic <code>autonomous_lane</code> simulation was replicated in MATLAB and Simulink — covering file types, every function/use, inputs &amp; conditions, Simulink block-by-block architecture, and verified comparison tables.</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="k-val">21 .m</div><div class="k-lbl">Modular MATLAB Functions</div></div>
+      <div class="kpi purple"><div class="k-val">2 .slx</div><div class="k-lbl">Simulink Models (T1 &amp; T2)</div></div>
+      <div class="kpi green"><div class="k-val">13.30 s</div><div class="k-lbl">Task 1 Sim (ROS2: 13.4 s)</div></div>
+      <div class="kpi green"><div class="k-val">16.55 s</div><div class="k-lbl">Task 2 Sim (ROS2: 16.4 s)</div></div>
+      <div class="kpi green"><div class="k-val">0 / 0</div><div class="k-lbl">Tape Touches / Collisions</div></div>
+    </div>
+
+    <!-- SECTION 1 -->
+    <section id="sec1">
+      <h2><span class="sec-num">1</span>File Types Created (Scripts vs. Functions vs. Simulink Models)</h2>
+      <p>In MATLAB, <code>.m</code> files come in two forms: raw <strong>scripts</strong> (execute in the shared base workspace with no formal inputs) and <strong>function files</strong> (begin with <code>function out = name(in)</code>, run in isolated local scope, and accept structured arguments). Every <code>.m</code> file in this project was intentionally built as a <strong>modular MATLAB Function File</strong> so you can run entry points with zero arguments just like scripts (<code>run_task1()</code>) <em>or</em> pass options (<code>run_task2('LiveDashboard', true, 'PlaybackSpeed', 0.5)</code>) without polluting workspace variables.</p>
+      <table>
+        <thead>
+          <tr><th>File Type</th><th>Extension</th><th>Count</th><th>Purpose in the Project</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>MATLAB Function Files</strong></td>
+            <td><span class="badge b-m">.m</span></td>
+            <td><strong>21</strong></td>
+            <td>Config/parameters, differential-drive kinematics, geometry &amp; clearance checker, pinhole camera, ultrasonic proxy, IMU, scanline vision, range filter, Task 1 &amp; 2 controllers, 500 Hz multi-rate engine, live dashboard, evaluator, plots, runners, and Simulink model builder.</td>
+          </tr>
+          <tr>
+            <td><strong>Simulink Model Files</strong></td>
+            <td><span class="badge b-slx">.slx</span></td>
+            <td><strong>2</strong></td>
+            <td>Graphical closed-loop block diagrams (<code>task1_lane_following.slx</code> and <code>task2_obstacle_avoidance.slx</code>) programmatically generated by <code>build_simulink_models.m</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Documentation &amp; Reports</strong></td>
+            <td><span class="badge b-md">.md / .html / .pdf</span></td>
+            <td><strong>4</strong></td>
+            <td><code>README.md</code>, <code>MATLAB_SIMULINK_EXPLANATION.md</code>, this interactive HTML page, and the printable PDF report.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="sec2">
+      <h2><span class="sec-num">2</span>System Architecture Mind Map &amp; Multi-Rate Signal Flow</h2>
+      <p>Click any node in the interactive mind map below to inspect the exact files created for that stage.</p>
+      <div class="diagram-box">
+        <svg viewBox="0 0 980 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MATLAB and Simulink Architecture Mind Map">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+            </marker>
+          </defs>
+          <!-- Center Root -->
+          <g class="svg-clickable" onclick="selectMind('root', this)">
+            <rect x="16" y="165" width="185" height="76" rx="14" fill="#1d5fd6" stroke="#123d91" stroke-width="2"/>
+            <text x="108" y="198" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">MCT443s MATLAB</text>
+            <text x="108" y="218" text-anchor="middle" fill="#dbeafe" font-size="11.5">&amp; Simulink Bonus</text>
+          </g>
+
+          <!-- Connectors from root to 8 steps -->
+          <g stroke="#94a3b8" stroke-width="1.8" fill="none">
+            <path d="M201 185 C 245 185, 240 32, 285 32"/>
+            <path d="M201 190 C 245 190, 240 80, 285 80"/>
+            <path d="M201 195 C 245 195, 240 128, 285 128"/>
+            <path d="M201 200 C 245 200, 240 176, 285 176"/>
+            <path d="M201 206 C 245 206, 240 224, 285 224"/>
+            <path d="M201 212 C 245 212, 240 272, 285 272"/>
+            <path d="M201 218 C 245 218, 240 320, 285 320"/>
+            <path d="M201 224 C 245 224, 240 368, 285 368"/>
+          </g>
+
+          <!-- 8 Step Nodes + File Leaves -->
+          <g class="svg-clickable" onclick="selectMind('s1', this)">
+            <rect x="285" y="14" width="230" height="36" rx="8" fill="#e8f0fe" stroke="#1d5fd6" stroke-width="1.6"/>
+            <text x="400" y="36" text-anchor="middle" fill="#162032" font-size="12" font-weight="700">Step 1: Config &amp; World Params</text>
+            <line x1="515" y1="32" x2="555" y2="32" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="555" y="16" width="405" height="32" rx="6" fill="#fff" stroke="#cbd5e1"/>
+            <text x="567" y="36" fill="#334155" font-size="11.5" font-family="Consolas, monospace">config/robot_world_params.m  (.m function)</text>
+          </g>
+
+          <g class="svg-clickable" onclick="selectMind('s2', this)">
+            <rect x="285" y="62" width="230" height="36" rx="8" fill="#e8f0fe" stroke="#1d5fd6" stroke-width="1.6"/>
+            <text x="400" y="84" text-anchor="middle" fill="#162032" font-size="12" font-weight="700">Step 2: Kinematics &amp; Footprint</text>
+            <line x1="515" y1="80" x2="555" y2="80" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="555" y="64" width="405" height="32" rx="6" fill="#fff" stroke="#cbd5e1"/>
+            <text x="567" y="84" fill="#334155" font-size="11.5" font-family="Consolas, monospace">models/diff_drive_step.m, wheel_and_body_geometry.m</text>
+          </g>
+
+          <g class="svg-clickable" onclick="selectMind('s3', this)">
+            <rect x="285" y="110" width="230" height="36" rx="8" fill="#e6f6ee" stroke="#14804a" stroke-width="1.6"/>
+            <text x="400" y="132" text-anchor="middle" fill="#162032" font-size="12" font-weight="700">Step 3: Virtual Sensors</text>
+            <line x1="515" y1="128" x2="555" y2="128" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="555" y="112" width="405" height="32" rx="6" fill="#fff" stroke="#cbd5e1"/>
+            <text x="567" y="132" fill="#334155" font-size="11.5" font-family="Consolas, monospace">sensors/render_lane_camera, sim_front_ultrasonic, sim_imu</text>
+          </g>
+
+          <g class="svg-clickable" onclick="selectMind('s4', this)">
+            <rect x="285" y="158" width="230" height="36" rx="8" fill="#e6f6ee" stroke="#14804a" stroke-width="1.6"/>
+            <text x="400" y="180" text-anchor="middle" fill="#162032" font-size="12" font-weight="700">Step 4: Perception Nodes</text>
+            <line x1="515" y1="176" x2="555" y2="176" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="555" y="160" width="405" height="32" rx="6" fill="#fff" stroke="#cbd5e1"/>
+            <text x="567" y="180" fill="#334155" font-size="11.5" font-family="Consolas, monospace">perception/vision_observe_details, perception_front_range</text>
+          </g>
+
+          <g class="svg-clickable" onclick="selectMind('s5', this)">
+            <rect x="285" y="206" width="230" height="36" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+            <text x="400" y="228" text-anchor="middle" fill="#162032" font-size="12" font-weight="700">Step 5: Task 1 &amp; 2 Controllers</text>
+            <line x1="515" y1="224" x2="555" y2="224" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="555" y="208" width="405" height="32" rx="6" fill="#fff" stroke="#cbd5e1"/>
+            <text x="567" y="228" fill="#334155" font-size="11.5" font-family="Consolas, monospace">controllers/task1_controller_*, task2_controller_* (.m)</text>
+          </g>
+
+          <g class="svg-clickable" onclick="selectMind('s6', this)">
+            <rect x="285" y="254" width="230" height="36" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+            <text x="400" y="276" text-anchor="middle" fill="#162032" font-size="12" font-weight="700">Step 6: Multi-Rate Engine</text>
+            <line x1="515" y1="272" x2="555" y2="272" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="555" y="256" width="405" height="32" rx="6" fill="#fff" stroke="#cbd5e1"/>
+            <text x="567" y="276" fill="#334155" font-size="11.5" font-family="Consolas, monospace">simulation/simulate_autonomous_car.m  (500/30/20/10 Hz)</text>
+          </g>
+
+          <g class="svg-clickable" onclick="selectMind('s7', this)">
+            <rect x="285" y="302" width="230" height="36" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+            <text x="400" y="324" text-anchor="middle" fill="#162032" font-size="12" font-weight="700">Step 7: Dashboard, Plots &amp; Runners</text>
+            <line x1="515" y1="320" x2="555" y2="320" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="555" y="304" width="405" height="32" rx="6" fill="#fff" stroke="#cbd5e1"/>
+            <text x="567" y="324" fill="#334155" font-size="11.5" font-family="Consolas, monospace">visualization/* + run_task1, run_task2, run_all_benchmarks</text>
+          </g>
+
+          <g class="svg-clickable" onclick="selectMind('s8', this)">
+            <rect x="285" y="350" width="230" height="36" rx="8" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.6"/>
+            <text x="400" y="372" text-anchor="middle" fill="#162032" font-size="12" font-weight="700">Step 8: Simulink (.slx) Models</text>
+            <line x1="515" y1="368" x2="555" y2="368" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="555" y="352" width="405" height="32" rx="6" fill="#fff" stroke="#cbd5e1"/>
+            <text x="567" y="372" fill="#334155" font-size="11.5" font-family="Consolas, monospace">build_simulink_models.m -&gt; task1_*.slx &amp; task2_*.slx</text>
+          </g>
+        </svg>
+        <div class="inspector" id="mindInspector">
+          <strong>Interactive Mind Map:</strong> Click any node above to see its role, ROS 2 equivalent, and key parameters.
+        </div>
+      </div>
+
+      <h3>Multi-Rate Closed-Loop Signal Flow (Identical to ROS 2 Topics)</h3>
+      <div class="diagram-box">
+        <svg viewBox="0 0 960 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Multi-Rate Closed-Loop Signal Flow">
+          <defs>
+            <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 Z" fill="#1d5fd6"/>
+            </marker>
+          </defs>
+          <!-- Controller -->
+          <rect x="20" y="65" width="180" height="86" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+          <text x="110" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#78350f">Motion Controller</text>
+          <text x="110" y="115" text-anchor="middle" font-size="11.5" fill="#92400e">Task 1: 10 Hz Timer</text>
+          <text x="110" y="133" text-anchor="middle" font-size="11.5" fill="#92400e">Task 2: 20 Hz /odom</text>
+
+          <!-- Plant -->
+          <rect x="285" y="65" width="185" height="86" rx="10" fill="#e8f0fe" stroke="#1d5fd6" stroke-width="2"/>
+          <text x="377" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">DiffDrive Plant</text>
+          <text x="377" y="115" text-anchor="middle" font-size="11.5" fill="#1e40af">500 Hz (dt = 0.002 s)</text>
+          <text x="377" y="133" text-anchor="middle" font-size="11.5" fill="#1e40af">L=0.203 m, R=0.034 m</text>
+
+          <!-- Sensors Column -->
+          <rect x="555" y="14" width="175" height="42" rx="8" fill="#e6f6ee" stroke="#14804a" stroke-width="1.6"/>
+          <text x="642" y="33" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">Lane Camera (10 Hz)</text>
+          <text x="642" y="48" text-anchor="middle" font-size="10.5" fill="#047857">240x180 RGB, hfov=1.2</text>
+
+          <rect x="555" y="66" width="175" height="42" rx="8" fill="#e6f6ee" stroke="#14804a" stroke-width="1.6"/>
+          <text x="642" y="85" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">Front Ultrasonic (10 Hz)</text>
+          <text x="642" y="100" text-anchor="middle" font-size="10.5" fill="#047857">Task 2: 9 rays [-0.13,+0.13]</text>
+
+          <rect x="555" y="118" width="175" height="40" rx="8" fill="#e6f6ee" stroke="#14804a" stroke-width="1.6"/>
+          <text x="642" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">Chassis IMU (30 Hz)</text>
+          <text x="642" y="151" text-anchor="middle" font-size="10.5" fill="#047857">/imu/data (yaw)</text>
+
+          <rect x="555" y="168" width="175" height="40" rx="8" fill="#e6f6ee" stroke="#14804a" stroke-width="1.6"/>
+          <text x="642" y="186" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">Wheel Odometry (20 Hz)</text>
+          <text x="642" y="201" text-anchor="middle" font-size="10.5" fill="#047857">/odom (x, y, yaw)</text>
+
+          <!-- Perception Column -->
+          <rect x="780" y="14" width="160" height="42" rx="8" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.6"/>
+          <text x="860" y="33" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4c1d95">Scanline Vision</text>
+          <text x="860" y="48" text-anchor="middle" font-size="10.5" fill="#6d28d9">/road/lane (err, valid)</text>
+
+          <rect x="780" y="66" width="160" height="42" rx="8" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.6"/>
+          <text x="860" y="85" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4c1d95">Front Range Filter</text>
+          <text x="860" y="100" text-anchor="middle" font-size="10.5" fill="#6d28d9">/road/front (|a|&lt;=0.07)</text>
+
+          <!-- Arrows -->
+          <g stroke="#1d5fd6" stroke-width="2" fill="none" marker-end="url(#arrow2)">
+            <line x1="200" y1="108" x2="281" y2="108"/>
+            <path d="M470 92 L515 92 L515 35 L551 35"/>
+            <path d="M470 102 L525 102 L525 87 L551 87"/>
+            <path d="M470 114 L525 114 L525 138 L551 138"/>
+            <path d="M470 124 L515 124 L515 188 L551 188"/>
+            <line x1="730" y1="35" x2="776" y2="35"/>
+            <line x1="730" y1="87" x2="776" y2="87"/>
+          </g>
+          <!-- Feedback bus back to controller -->
+          <path d="M940 35 L952 35 L952 228 L110 228 L110 155" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,3" fill="none" marker-end="url(#arrow2)"/>
+          <path d="M940 87 L952 87" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,3"/>
+          <path d="M730 138 L952 138" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,3"/>
+          <path d="M730 188 L952 188" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,3"/>
+
+          <text x="241" y="99" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d5fd6">/cmd_vel</text>
+          <text x="530" y="244" text-anchor="middle" font-size="10.5" fill="#475569">Sensor &amp; Perception Feedback Bus (held at respective ROS 2 update rates)</text>
+        </svg>
+        <div class="diagram-caption">Figure 2.1 — Multi-rate timing loop matching Gazebo Harmonic &amp; ROS 2 Jazzy topics identically.</div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="sec3">
+      <h2><span class="sec-num">3</span>Step-by-Step Build Process (Function / Use &amp; Inputs / Conditions)</h2>
+      <div class="toolbar">
+        <input type="text" class="search-input" id="stepSearch" placeholder="Filter steps by keyword (e.g. camera, IMU, Hermite, 1.75, odometry, slx)..." oninput="filterSteps()">
+        <button class="btn" onclick="toggleAllSteps(true)">Expand All</button>
+        <button class="btn" onclick="toggleAllSteps(false)">Collapse All</button>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="step-card open" data-keywords="step 1 config parameters sdf world robot_world_params.m track tape obstacle">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-title">
+            <span class="step-num">STEP 1</span>
+            Extract Robot, Sensor, World &amp; Controller Parameters
+            <span class="badge b-m">config/robot_world_params.m (.m Function)</span>
+          </div>
+          <span class="step-chev">▸</span>
+        </div>
+        <div class="step-body">
+          <div class="two-col">
+            <div class="info-box">
+              <h4>Function / Use</h4>
+              <ul>
+                <li>Single source of truth for every physical parameter parsed from <code>task1_corrected.sdf</code>, <code>task2_steering_test.sdf</code>, <code>launch/common.py</code>, and the <code>robotauto_solid</code> STL meshes.</li>
+                <li>Defines wheel separation (<code>L = 0.203 m</code>), wheel radius (<code>R = 0.034 m</code>), rear axle offset (<code>x_axle = -0.059031 m</code>), chassis footprint, camera intrinsics/extrinsics, ultrasonic ray cone, track tapes (<code>0.018 m</code> wide, <code>0.40 m</code> lane), obstacle AABBs, and all Task 1 &amp; 2 controller gains.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>Inputs &amp; Conditions</h4>
+              <ul>
+                <li><strong>Input 1:</strong> <code>task</code> (<code>1</code> or <code>2</code>).</li>
+                <li><strong>Condition <code>task == 1</code>:</strong> 2 black tapes at <code>y = ±0.20 m</code>, 0 obstacles, front ultrasonic disabled.</li>
+                <li><strong>Condition <code>task == 2</code>:</strong> 3 black tapes at <code>y = -0.20, +0.20, +0.60 m</code>, 2 obstacles at <code>(4.0, 0.0)</code> and <code>(8.0, 0.4)</code> (<code>0.22×0.18×0.26 m</code>), front ultrasonic enabled.</li>
+                <li><strong>Input 2:</strong> optional <code>overrides</code> struct (<code>task1_imu_gain</code>, <code>initial_y</code>, <code>initial_theta</code>, <code>imu_noise_std</code>, <code>motor_tau</code>, <code>wheel_slip_yaw</code>). Invalid task throws <code>InvalidTask</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-card open" data-keywords="step 2 kinematics diff_drive_step wheel_and_body_geometry odometry axle slip clearance">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-title">
+            <span class="step-num">STEP 2</span>
+            Differential-Drive Kinematics, Wheel Odometry &amp; Physical Footprint
+            <span class="badge b-m">models/diff_drive_step.m &amp; wheel_and_body_geometry.m (.m Functions)</span>
+          </div>
+          <span class="step-chev">▸</span>
+        </div>
+        <div class="step-body">
+          <div class="formula">wL = (v_cmd - (L/2)*w_cmd)/R ,  wR = (v_cmd + (L/2)*w_cmd)/R   |   x_b = x_A + 0.059031*cos(theta) ,  y_b = y_A + 0.059031*sin(theta)</div>
+          <div class="two-col">
+            <div class="info-box">
+              <h4>Function / Use</h4>
+              <ul>
+                <li><code>diff_drive_step.m</code>: Advances true rigid-body pose <code>(x, y, theta)</code> with RK2 midpoint integration around the rear drive axle, and integrates wheel rotations <code>(dphiL, dphiR)</code> to compute <code>/odom</code>.</li>
+                <li><code>wheel_and_body_geometry.m</code>: Transforms exact CAD chassis + left/right wheel rectangles (outer edges <code>y = +0.11468 / -0.11506 m</code>) into world coordinates for 2D rendering and Section 7.2 clearance checks.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>Inputs &amp; Conditions</h4>
+              <ul>
+                <li><strong>Inputs:</strong> <code>plant</code>, <code>odom_state</code>, <code>v_cmd</code> [m/s], <code>w_cmd</code> [rad/s], <code>dt = 0.002 s</code>, <code>params</code>.</li>
+                <li><strong>Motor lag condition:</strong> If <code>motor_tau &gt; 0</code>, applies first-order lag <code>alpha = min(1, dt/tau)</code>; else ideal tracking.</li>
+                <li><strong>Tape-touch condition:</strong> Checked only while on track (<code>0 &lt;= wheel_x &lt;= 10 m</code>): touch occurs if any wheel edge crosses inner edge of outer tape (<code>y &lt; -0.191</code> or <code>y &gt; +0.191 / +0.591</code>).</li>
+                <li><strong>Collision condition:</strong> True if any robot polygon corner intersects an obstacle AABB or any obstacle corner lies inside the robot OBB.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-card open" data-keywords="step 3 sensors camera render_lane_camera pinhole ultrasonic sim_front_ultrasonic imu sim_imu">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-title">
+            <span class="step-num">STEP 3</span>
+            Virtual Sensor Suite (Pinhole Camera, Narrow Ultrasonic Proxy &amp; IMU)
+            <span class="badge b-m">sensors/render_lane_camera.m, sim_front_ultrasonic.m, sim_imu.m (.m Functions)</span>
+          </div>
+          <span class="step-chev">▸</span>
+        </div>
+        <div class="step-body">
+          <div class="two-col">
+            <div class="info-box">
+              <h4>Function / Use</h4>
+              <ul>
+                <li><code>render_lane_camera.m</code> (10 Hz): Exact pinhole projection (<code>240×180</code> RGB, <code>hfov = 1.2 rad</code>, <code>fx = 175.40 px</code>, height <code>z_c = 0.24887 m</code>) rendering floor, black tapes, and 3D obstacle boxes with Z-buffer occlusion.</li>
+                <li><code>sim_front_ultrasonic.m</code> (10 Hz, Task 2): Casts 9 rays across <code>[-0.13, +0.13] rad</code> from <code>(0.1399, 0.0022, -0.0163)</code> m against obstacle AABBs.</li>
+                <li><code>sim_imu.m</code> (30 Hz): Generates unit quaternion <code>(w, x, y, z)</code> and recovers yaw via <code>atan2(2*(wz+xy), 1-2*(y²+z²))</code>.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>Inputs &amp; Conditions</h4>
+              <ul>
+                <li><strong>Inputs:</strong> True pose <code>(x, y, theta)</code>, <code>params</code>, and optional <code>scanline_only</code> flag for the camera.</li>
+                <li><strong>Fast camera condition:</strong> When <code>scanline_only == true</code> (headless runs), only ray-traces row <code>154</code> (1-based = Python row <code>153</code>) — ~100× faster with bit-identical vision error.</li>
+                <li><strong>Camera clip condition:</strong> Only rays with optical depth <code>0.03 &lt;= s &lt;= 10.0 m</code> below horizon render floor/tapes.</li>
+                <li><strong>Ultrasonic range condition:</strong> Valid hit if <code>0.05 &lt;= d &lt;= 3.0 m</code> and obstacle height covers <code>z_s = 0.0987 m</code>; returns <code>+Inf</code> beyond 3.0 m.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 880 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pinhole Camera Scanline Lookahead Geometry">
+              <!-- Ground -->
+              <line x1="30" y1="150" x2="850" y2="150" stroke="#334155" stroke-width="2.5"/>
+              <text x="840" y="168" text-anchor="end" font-size="11" fill="#475569">Ground Plane (z = 0)</text>
+              <!-- Robot Body -->
+              <rect x="65" y="102" width="125" height="32" rx="6" fill="#1e293b"/>
+              <circle cx="95" cy="136" r="14" fill="#14804a" stroke="#064e3b" stroke-width="2"/>
+              <circle cx="176" cy="144" r="6" fill="#94a3b8"/>
+              <text x="128" y="122" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">base_link</text>
+              <!-- Camera Mast -->
+              <rect x="168" y="54" width="22" height="16" rx="3" fill="#1d5fd6"/>
+              <line x1="179" y1="70" x2="179" y2="102" stroke="#1d5fd6" stroke-width="3"/>
+              <text x="179" y="45" text-anchor="middle" fill="#1d5fd6" font-size="11" font-weight="700">Camera (z_c = 0.249 m)</text>
+              <!-- Optical axis (horizon) -->
+              <line x1="190" y1="62" x2="840" y2="62" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4"/>
+              <text x="836" y="54" text-anchor="end" font-size="11" fill="#64748b">Optical Axis (row 89.5, pitch = 0°)</text>
+              <!-- Scanline Ray -->
+              <line x1="190" y1="62" x2="620" y2="150" stroke="#dc2626" stroke-width="2.4"/>
+              <circle cx="620" cy="150" r="6" fill="#dc2626"/>
+              <text x="455" y="95" fill="#dc2626" font-size="11.5" font-weight="700">Scanline row = 153 (0.85 × 180)</text>
+              <text x="455" y="110" fill="#dc2626" font-size="11">tan(α) = 63.5 / 175.40 = 0.362</text>
+              <!-- Lookahead Dimension -->
+              <line x1="128" y1="172" x2="620" y2="172" stroke="#1d5fd6" stroke-width="1.6"/>
+              <line x1="128" y1="166" x2="128" y2="178" stroke="#1d5fd6" stroke-width="1.6"/>
+              <line x1="620" y1="166" x2="620" y2="178" stroke="#1d5fd6" stroke-width="1.6"/>
+              <rect x="255" y="161" width="245" height="20" fill="#f0f4fa"/>
+              <text x="377" y="175" text-anchor="middle" fill="#1d5fd6" font-size="11.5" font-weight="700">0.113 m + 0.687 m = 0.800 m lookahead</text>
+              <!-- Tape end note -->
+              <rect x="640" y="122" width="200" height="24" rx="5" fill="#fef3c7" stroke="#b45309"/>
+              <text x="740" y="138" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="700">Tapes vanish at x = 10 - 0.80 = 9.20 m</text>
+            </svg>
+            <div class="diagram-caption">Figure 3.1 — Exact pinhole camera geometry explaining why both controllers enter "IMU finish stretch" around x = 9.0–9.2 m.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step-card open" data-keywords="step 4 perception vision_observe_details perception_front_range scanline dark threshold">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-title">
+            <span class="step-num">STEP 4</span>
+            Perception Algorithms (Scanline Tape Detector &amp; Front Range Filter)
+            <span class="badge b-m">perception/vision_observe_details.m &amp; perception_front_range.m (.m Functions)</span>
+          </div>
+          <span class="step-chev">▸</span>
+        </div>
+        <div class="step-body">
+          <div class="formula">lane_error = ((a + b)/2 - mid) * 320 / W     where mid = (W - 1)/2 = 119.5 ,  W = 240</div>
+          <div class="two-col">
+            <div class="info-box">
+              <h4>Function / Use</h4>
+              <ul>
+                <li><code>vision_observe_details.m</code>: Exact port of <code>control/vision.py</code>. Scans row 153 for dark tape runs, finds the left/right pair bracketing image center, and outputs 320-normalized pixel error (<code>/road/lane</code>).</li>
+                <li><code>perception_front_range.m</code>: Exact port of <code>control/perception.py</code>. Extracts the minimum obstacle distance strictly ahead of the robot (<code>/road/front</code>).</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>Inputs &amp; Conditions</h4>
+              <ul>
+                <li><strong>Vision conditions:</strong> <code>max(R,G,B) &lt; 65</code> defines dark pixel; reject frame if <code>sum(dark) &gt; 0.45*W</code>; keep runs not touching borders (<code>a &gt; 0, x &lt; W</code>) with width <code>1 &lt;= len &lt;= 0.1*W</code> (1–24 px); accept adjacent pair <code>(a,b)</code> if <code>a &lt; mid &lt; b</code> and <code>0.15*W &lt; (b-a) &lt; 0.95*W</code>.</li>
+                <li><strong>Front range conditions:</strong> Filter scan rays to <code>|angle| &lt;= 0.07 rad</code> (5 center rays); return <code>min(valid)</code> in <code>[0.05, 3.0] m</code>, else <code>+Inf</code> if any ray is <code>+Inf</code>, else <code>NaN</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="step-card open" data-keywords="step 5 controller task1_controller task2_controller hermite cubic imu lane switch braking">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-title">
+            <span class="step-num">STEP 5</span>
+            Task 1 &amp; Task 2 Motion Controllers (Line-for-Line ROS 2 Ports)
+            <span class="badge b-m">controllers/task1_controller_*.m &amp; task2_controller_*.m (.m Functions)</span>
+          </div>
+          <span class="step-chev">▸</span>
+        </div>
+        <div class="step-body">
+          <div class="two-col">
+            <div class="info-box">
+              <h4>Task 1 Controller (10 Hz — <code>task1_race_sprint.py</code>)</h4>
+              <ul>
+                <li><strong>Use:</strong> High-speed single-lane centering (up to <code>0.80 m/s</code>) fusing camera error + continuous IMU stabilization.</li>
+                <li><strong>Conditions:</strong>
+                  <br>• <code>x_est &gt;= 10.15</code> → brake at <code>3.8 m/s²</code> until stopped.
+                  <br>• <code>x_est &gt;= 8.9 &amp;&amp; isnan(error)</code> → IMU finish stretch (<code>clip(1.5*ang, 0.25)</code>).
+                  <br>• Normal: <code>|err| &gt; 6</code> → slow to <code>0.08 m/s</code> &amp; turn <code>±0.35</code>; <code>1 &lt; |err| &lt;= 6</code> → <code>-0.006*err</code>; add IMU <code>clip(0.65*ang, 0.15)</code>; total <code>clip(cam+imu, 0.35)</code>.
+                </li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>Task 2 Controller (20 Hz — <code>task2_race.py</code>)</h4>
+              <ul>
+                <li><strong>Use:</strong> Sensor-triggered obstacle avoidance with 1.15 m cubic Hermite lane switching &amp; wheel speed saturation.</li>
+                <li><strong>Conditions:</strong>
+                  <br>• <code>dist &lt; 0.24 m</code> → emergency stop (<code>0, 0</code>).
+                  <br>• <code>switches &lt; 2 &amp;&amp; ~changing &amp;&amp; x &gt; rearm &amp;&amp; hits &gt;= 2</code> (10 Hz hits with <code>0.05 &lt;= dist &lt;= 1.75</code>) → start lane change (<code>goal = 0.4</code> then <code>0.0</code>, <code>rearm = x + dist + 0.42</code>).
+                  <br>• Exit switch when <code>u == 1 &amp;&amp; |y-goal| &lt; 0.08 &amp;&amp; |theta| &lt; 0.17 &amp;&amp; isfinite(err)</code>.
+                  <br>• Wheel guard: <code>|w| &lt;= (0.89 - |v|) / 0.1015</code>; brake at <code>x &gt;= 10.0 &amp;&amp; switches == 2</code>.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 940 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Task 1 and Task 2 Controller State Machines">
+              <defs>
+                <marker id="smArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0 1 L10 5 L0 9 Z" fill="#475569"/>
+                </marker>
+              </defs>
+              <!-- Task 1 Box -->
+              <rect x="10" y="8" width="920" height="82" rx="10" fill="#fff" stroke="#cbd5e1"/>
+              <text x="24" y="28" font-size="12" font-weight="800" fill="#1d5fd6">TASK 1 STATE MACHINE (10 Hz)</text>
+              <rect x="28" y="40" width="145" height="36" rx="8" fill="#e8f0fe" stroke="#1d5fd6"/>
+              <text x="100" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Armed / Start</text>
+              <rect x="235" y="40" width="175" height="36" rx="8" fill="#e6f6ee" stroke="#14804a"/>
+              <text x="322" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">Camera + IMU Follow</text>
+              <rect x="495" y="40" width="165" height="36" rx="8" fill="#fef3c7" stroke="#b45309"/>
+              <text x="577" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">IMU Finish Stretch</text>
+              <rect x="735" y="40" width="175" height="36" rx="8" fill="#fee2e2" stroke="#b91c1c"/>
+              <text x="822" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Braking -&gt; Finished</text>
+              <g stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#smArr)">
+                <line x1="173" y1="58" x2="231" y2="58"/>
+                <line x1="410" y1="58" x2="491" y2="58"/>
+                <line x1="660" y1="58" x2="731" y2="58"/>
+              </g>
+              <text x="450" y="51" text-anchor="middle" font-size="9.5" fill="#475569">x&gt;=8.9 &amp; NaN</text>
+              <text x="695" y="51" text-anchor="middle" font-size="9.5" fill="#475569">x&gt;=10.15</text>
+
+              <!-- Task 2 Box -->
+              <rect x="10" y="102" width="920" height="122" rx="10" fill="#fff" stroke="#cbd5e1"/>
+              <text x="24" y="122" font-size="12" font-weight="800" fill="#6d28d9">TASK 2 STATE MACHINE (20 Hz odom, 10 Hz front hits)</text>
+              <rect x="28" y="162" width="175" height="40" rx="8" fill="#e6f6ee" stroke="#14804a"/>
+              <text x="115" y="186" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">Camera + IMU Follow</text>
+              <rect x="290" y="162" width="185" height="40" rx="8" fill="#f3e8ff" stroke="#6d28d9"/>
+              <text x="382" y="180" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4c1d95">Cubic Hermite Switch</text>
+              <text x="382" y="195" text-anchor="middle" font-size="10" fill="#6d28d9">(L=1.15m, v=0.45 m/s)</text>
+              <rect x="550" y="162" width="150" height="40" rx="8" fill="#fef3c7" stroke="#b45309"/>
+              <text x="625" y="186" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">IMU Finish (x&gt;=9)</text>
+              <rect x="755" y="162" width="155" height="40" rx="8" fill="#fee2e2" stroke="#b91c1c"/>
+              <text x="832" y="186" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Braking (x&gt;=10)</text>
+              <g stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#smArr)">
+                <path d="M203 172 L286 172"/>
+                <path d="M290 192 L207 192"/>
+                <path d="M115 162 C 115 138, 625 138, 625 158"/>
+                <line x1="700" y1="182" x2="751" y2="182"/>
+              </g>
+              <text x="245" y="167" text-anchor="middle" font-size="9.5" fill="#475569">hits&gt;=2 (1.65m)</text>
+              <text x="245" y="206" text-anchor="middle" font-size="9.5" fill="#475569">u=1 &amp; aligned</text>
+              <text x="382" y="136" text-anchor="middle" font-size="9.5" fill="#475569">switches==2 &amp; x&gt;=9.0 &amp; err=NaN</text>
+            </svg>
+            <div class="diagram-caption">Figure 3.2 — Exact state-transition logic ported line-for-line from task1_race_sprint.py and task2_race.py.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="step-card open" data-keywords="step 6 engine simulate_autonomous_car multi-rate 500 hz scheduler">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-title">
+            <span class="step-num">STEP 6</span>
+            Multi-Rate Discrete-Time Simulation Engine
+            <span class="badge b-m">simulation/simulate_autonomous_car.m (.m Function)</span>
+          </div>
+          <span class="step-chev">▸</span>
+        </div>
+        <div class="step-body">
+          <div class="two-col">
+            <div class="info-box">
+              <h4>Function / Use</h4>
+              <ul>
+                <li>Master loop executing physics at <code>500 Hz</code> (<code>dt = 0.002 s</code>) while scheduling sensor/controller events at exact ROS 2 frequencies: <code>30 Hz</code> IMU, <code>20 Hz</code> Odometry &amp; Task 2 controller, <code>10 Hz</code> Camera, Ultrasonic &amp; Task 1 controller.</li>
+                <li>Logs full 50 Hz telemetry into <code>res.log</code> and computes Section 7 evaluation metrics via <code>evaluate_run.m</code>.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>Inputs &amp; Conditions</h4>
+              <ul>
+                <li><strong>Inputs:</strong> <code>task</code> (1 or 2), optional <code>'Overrides'</code>, <code>'LiveDashboard'</code> (default <code>false</code>), <code>'PlaybackSpeed'</code> (default <code>0.5×</code>), <code>'DashboardRate'</code> (<code>8 Hz</code> sim = 4 real FPS), <code>'Verbose'</code>.</li>
+                <li><strong>Stop conditions:</strong> Exits cleanly as soon as <code>ctrl.done == true</code>, or at safety timeout <code>t &gt;= 25.0 s</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 7 -->
+      <div class="step-card open" data-keywords="step 7 dashboard plots evaluate_run plot_results run_task1 run_task2 run_all_benchmarks">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-title">
+            <span class="step-num">STEP 7</span>
+            Live Sensor Dashboard, Performance Evaluator, Summary Plots &amp; Runners
+            <span class="badge b-m">visualization/* + run_task1.m, run_task2.m, run_all_benchmarks.m (.m Functions)</span>
+          </div>
+          <span class="step-chev">▸</span>
+        </div>
+        <div class="step-body">
+          <table>
+            <thead><tr><th>File (.m Function)</th><th>Function / Use</th><th>Inputs &amp; Conditions</th></tr></thead>
+            <tbody>
+              <tr><td><code>init_dashboard.m</code> &amp; <code>update_dashboard.m</code></td><td>Live 3-panel UI replicating <code>sensor_dashboard.py</code> (camera + green/red/orange tape overlays, telemetry panel, 2D top-down robot/wheels/ultrasonic view).</td><td>Active only when <code>'LiveDashboard', true</code>; safely stops drawing if figure is closed (<code>~isvalid(fig)</code>).</td></tr>
+              <tr><td><code>evaluate_run.m</code></td><td>Computes Section 7 scores: completion, true/odom crossing time at <code>x=10 m</code>, total duration, RMS/max lateral error, outer-tape touches, and obstacle clearance.</td><td>Input: <code>res</code> struct. For Task 2, excludes <code>'Changing lane'</code> samples when computing lane-centering RMS error.</td></tr>
+              <tr><td><code>plot_results.m</code></td><td>Creates <strong>1 compact 3-subplot summary figure</strong> (Trajectory + Tapes/Obstacles, <code>/cmd_vel</code>, Camera Error or Front Range).</td><td>Inputs: <code>res</code>, optional <code>'SaveDir'</code>, <code>'Prefix'</code>. Exports PNG only if <code>SaveDir</code> is provided.</td></tr>
+              <tr><td><code>run_task1.m</code> &amp; <code>run_task2.m</code></td><td>Single-command user entry points adding paths automatically, running fast headless + 1 figure (or 0.5× live dashboard).</td><td>Name-Value options: <code>'LiveDashboard'</code>, <code>'PlaybackSpeed'</code>, <code>'ImuGain'</code>, <code>'InitialY'</code>, <code>'WheelSlipYaw'</code>.</td></tr>
+              <tr><td><code>run_all_benchmarks.m</code></td><td>Runs nominal Task 1 &amp; Task 2, prints MATLAB vs ROS 2 comparison table, and opens 2 summary figures total.</td><td>Optional <code>save_figures</code> (<code>false</code> default; <code>true</code> saves PNGs into <code>results/</code>).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- STEP 8 -->
+      <div class="step-card open" data-keywords="step 8 simulink build_simulink_models slx task1_lane_following task2_obstacle_avoidance">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-title">
+            <span class="step-num">STEP 8</span>
+            Programmatic Simulink Model Builder &amp; Saved <code>.slx</code> Models
+            <span class="badge b-m">build_simulink_models.m (.m Function)</span>
+            <span class="badge b-slx">task1_lane_following.slx &amp; task2_obstacle_avoidance.slx (.slx)</span>
+          </div>
+          <span class="step-chev">▸</span>
+        </div>
+        <div class="step-body">
+          <div class="two-col">
+            <div class="info-box">
+              <h4>Function / Use</h4>
+              <ul>
+                <li>Uses MATLAB's official Simulink API (<code>new_system</code>, <code>add_block</code>, <code>add_line</code>, <code>sfroot</code>/<code>Stateflow.EMChart</code>, <code>save_system</code>) to construct clean, runnable <code>.slx</code> diagrams natively in the installed MATLAB version.</li>
+                <li>Generates both models in the background (low RAM, zero simultaneous GUI windows) and saves them into <code>matlab_simulation/simulink/</code>.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>Inputs &amp; Conditions</h4>
+              <ul>
+                <li><strong>Input:</strong> optional <code>run_after_build</code> (default <code>false</code>; pass <code>true</code> to simulate both and plot).</li>
+                <li><strong>Precondition:</strong> Verifies <code>license('test', 'Simulink')</code> before building; embeds strictly Simulink-Coder-safe fixed-size MATLAB Function code.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE TRACK REPLAY VISUALIZER -->
+      <div class="replay-panel" id="replay-sec">
+        <h3 style="margin-top:0;">Interactive 2D Track Trajectory Visualizer (Task 1 &amp; Task 2)</h3>
+        <div class="replay-controls">
+          <button class="btn btn-primary" id="playBtn" onclick="toggleReplay()">▶ Play (0.5×)</button>
+          <button class="btn" id="replayT1Btn" onclick="setReplayTask(1)">Task 1 (Single Lane)</button>
+          <button class="btn btn-primary" id="replayT2Btn" onclick="setReplayTask(2)">Task 2 (2 Obstacles)</button>
+          <input type="range" id="replaySlider" min="0" max="100" value="58" oninput="scrubReplay(this.value)">
+          <span id="replayTimeLbl" style="font-weight:700;font-size:12.5px;min-width:75px;">t = 9.5 s</span>
+        </div>
+        <svg id="replaySvg" viewBox="0 0 920 185" xmlns="http://www.w3.org/2000/svg" style="width:100%;background:#b8bec6;border-radius:8px;border:1px solid #64748b;"></svg>
+        <div class="telemetry-strip">
+          <div class="tel-cell">State<b id="telState">Changing lane</b></div>
+          <div class="tel-cell">Pose (X, Y)<b id="telPose">6.10 m, 0.40 m</b></div>
+          <div class="tel-cell">Speed v<b id="telSpeed">0.80 m/s</b></div>
+          <div class="tel-cell">Front Range<b id="telFront">1.65 m</b></div>
+          <div class="tel-cell">Tape / Obs Clr<b id="telClr" style="color:var(--green);">PASS (0 touches)</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SIMULINK -->
+    <section id="sec4">
+      <h2><span class="sec-num">4</span>Simulink Architecture — Every Subsystem &amp; Every Block Explained</h2>
+      <p>Both <code>.slx</code> models use the <strong><code>ode45</code> variable-step solver</strong> (<code>MaxStep = 0.005 s</code>, <code>RelTol = 1e-6</code>, <code>StopTime = 25.0 s</code>) so exact non-harmonic ROS 2 rates (<code>1/30 s</code> IMU, <code>0.05 s</code> Odom, <code>0.10 s</code> Camera &amp; Ultrasonic) execute natively with zero sample-time divisibility errors. Click any block in the diagrams below to inspect its ports and purpose.</p>
+
+      <div class="callout">
+        <strong>Why Integrator + Zero-Order Hold (ZOH) + Rate Transition (RT)?</strong>
+        The <code>Robot_State_Integrator</code> integrates continuous derivatives and breaks the feedback loop (guaranteeing <strong>zero algebraic loops</strong>). Each <code>ZOH</code> samples continuous plant states at the exact Gazebo sensor rate (30/20/10 Hz), and each <code>Rate Transition</code> (with <code>Integrity='off', Deterministic='off'</code>) bridges signals into the controller's sample rate without adding artificial 1-step lag.
+      </div>
+
+      <div class="tabs no-print">
+        <button class="tab-btn active" id="tabBtn1" onclick="switchSimTab(1)">Task 1: task1_lane_following.slx (17 Blocks)</button>
+        <button class="tab-btn" id="tabBtn2" onclick="switchSimTab(2)">Task 2: task2_obstacle_avoidance.slx (22 Blocks)</button>
+      </div>
+
+      <!-- TASK 1 SIMULINK DIAGRAM -->
+      <div class="tab-panel active" id="simPanel1">
+        <div class="print-tab-heading">4.1 Simulink Diagram — Task 1 (task1_lane_following.slx)</div>
+        <div class="diagram-box">
+          <svg viewBox="0 0 960 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Task 1 Simulink Block Diagram">
+            <defs>
+              <marker id="sArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#334155"/>
+              </marker>
+            </defs>
+            <!-- Subsystem Background Regions -->
+            <rect x="10" y="10" width="315" height="175" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-dasharray="5,3"/>
+            <text x="22" y="27" font-size="10.5" font-weight="800" fill="#b45309">CONTROLLER SUBSYSTEM (10 Hz)</text>
+            <rect x="345" y="10" width="465" height="175" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-dasharray="5,3"/>
+            <text x="357" y="27" font-size="10.5" font-weight="800" fill="#1d4ed8">ROBOT PLANT SUBSYSTEM (Continuous ODE)</text>
+            <rect x="822" y="10" width="128" height="175" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5,3"/>
+            <text x="832" y="27" font-size="10.5" font-weight="800" fill="#475569">LOGGING SINKS</text>
+            <rect x="145" y="198" width="665" height="122" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-dasharray="5,3"/>
+            <text x="157" y="215" font-size="10.5" font-weight="800" fill="#047857">MULTI-RATE SENSORS &amp; PERCEPTION (30 Hz IMU / 20 Hz Odom / 10 Hz Camera)</text>
+
+            <!-- Blocks -->
+            <g class="svg-clickable" onclick="inspectBlock('Sim_Clock_10Hz', this)">
+              <rect x="22" y="55" width="76" height="32" rx="5" fill="#fff" stroke="#b45309" stroke-width="1.5"/>
+              <text x="60" y="75" text-anchor="middle" font-size="10" font-weight="700">Sim_Clock</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Task1_BalancedRun_Controller_10Hz', this)">
+              <rect x="118" y="45" width="142" height="105" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+              <text x="189" y="88" text-anchor="middle" font-size="11" font-weight="800">Task1_BalancedRun</text>
+              <text x="189" y="104" text-anchor="middle" font-size="10.5" font-weight="700">Controller_10Hz</text>
+              <text x="189" y="122" text-anchor="middle" font-size="9.5" fill="#92400e">v_cmd, w_cmd, done</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Stop_When_Done', this)">
+              <rect x="276" y="138" width="42" height="34" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+              <text x="297" y="159" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991b1b">STOP</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Log_Cmd', this)">
+              <rect x="276" y="34" width="42" height="30" rx="5" fill="#f1f5f9" stroke="#64748b"/>
+              <text x="297" y="53" text-anchor="middle" font-size="9" font-weight="700">LogCmd</text>
+            </g>
+
+            <!-- Plant blocks -->
+            <g class="svg-clickable" onclick="inspectBlock('DiffDrive_Kinematics', this)">
+              <rect x="360" y="55" width="130" height="84" rx="7" fill="#dbeafe" stroke="#1d5fd6" stroke-width="1.8"/>
+              <text x="425" y="92" text-anchor="middle" font-size="11" font-weight="800">DiffDrive_</text>
+              <text x="425" y="108" text-anchor="middle" font-size="11" font-weight="800">Kinematics</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Robot_State_Integrator', this)">
+              <rect x="530" y="75" width="66" height="44" rx="6" fill="#fff" stroke="#1d5fd6" stroke-width="2"/>
+              <text x="563" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#1d5fd6">1/s</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('State_To_Pose_And_Odom', this)">
+              <rect x="635" y="55" width="155" height="84" rx="7" fill="#dbeafe" stroke="#1d5fd6" stroke-width="1.8"/>
+              <text x="712" y="88" text-anchor="middle" font-size="11" font-weight="800">State_To_Pose</text>
+              <text x="712" y="104" text-anchor="middle" font-size="11" font-weight="800">_And_Odom</text>
+              <text x="712" y="122" text-anchor="middle" font-size="9.5" fill="#1e40af">pose, odom, yaw</text>
+            </g>
+
+            <!-- Sinks -->
+            <g class="svg-clickable" onclick="inspectBlock('Scope_Pose', this)">
+              <rect x="835" y="42" width="102" height="32" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+              <text x="886" y="62" text-anchor="middle" font-size="10.5" font-weight="700">Scope_Pose</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Log_Pose', this)">
+              <rect x="835" y="86" width="102" height="32" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+              <text x="886" y="106" text-anchor="middle" font-size="10.5" font-weight="700">Log_Pose</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Log_Odom', this)">
+              <rect x="835" y="130" width="102" height="32" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+              <text x="886" y="150" text-anchor="middle" font-size="10.5" font-weight="700">Log_Odom</text>
+            </g>
+
+            <!-- Sensors -->
+            <g class="svg-clickable" onclick="inspectBlock('IMU_ZOH_30Hz', this)">
+              <rect x="650" y="222" width="110" height="26" rx="5" fill="#fff" stroke="#14804a" stroke-width="1.5"/>
+              <text x="705" y="239" text-anchor="middle" font-size="10" font-weight="700">IMU_ZOH_30Hz</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('RT_IMU_to_10Hz', this)">
+              <rect x="490" y="222" width="118" height="26" rx="5" fill="#d1fae5" stroke="#14804a"/>
+              <text x="549" y="239" text-anchor="middle" font-size="10" font-weight="700">RT_IMU_to_10Hz</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Odom_ZOH_20Hz', this)">
+              <rect x="650" y="254" width="110" height="26" rx="5" fill="#fff" stroke="#14804a" stroke-width="1.5"/>
+              <text x="705" y="271" text-anchor="middle" font-size="10" font-weight="700">Odom_ZOH_20Hz</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('RT_Odom_to_10Hz', this)">
+              <rect x="490" y="254" width="118" height="26" rx="5" fill="#d1fae5" stroke="#14804a"/>
+              <text x="549" y="271" text-anchor="middle" font-size="10" font-weight="700">RT_Odom_to_10Hz</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Cam_ZOH_10Hz', this)">
+              <rect x="650" y="286" width="110" height="26" rx="5" fill="#fff" stroke="#14804a" stroke-width="1.5"/>
+              <text x="705" y="303" text-anchor="middle" font-size="10" font-weight="700">Cam_ZOH_10Hz</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Lane_Camera_Vision_10Hz', this)">
+              <rect x="410" y="284" width="198" height="30" rx="6" fill="#d1fae5" stroke="#14804a" stroke-width="1.8"/>
+              <text x="509" y="303" text-anchor="middle" font-size="10.5" font-weight="800">Lane_Camera_Vision_10Hz</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Log_LaneErr', this)">
+              <rect x="160" y="286" width="102" height="26" rx="5" fill="#f1f5f9" stroke="#64748b"/>
+              <text x="211" y="303" text-anchor="middle" font-size="10" font-weight="700">Log_LaneErr</text>
+            </g>
+
+            <!-- Wires -->
+            <g stroke="#334155" stroke-width="1.5" fill="none" marker-end="url(#sArr)">
+              <line x1="98" y1="71" x2="114" y2="71"/>
+              <line x1="260" y1="76" x2="356" y2="76"/>
+              <line x1="260" y1="100" x2="356" y2="100"/>
+              <path d="M260 130 L270 130 L270 155 L273 155"/>
+              <line x1="490" y1="97" x2="526" y2="97"/>
+              <line x1="596" y1="97" x2="631" y2="97"/>
+              <path d="M610 97 L610 165 L350 165 L350 122 L356 122"/>
+              <line x1="790" y1="72" x2="831" y2="58"/>
+              <line x1="790" y1="97" x2="831" y2="102"/>
+              <line x1="790" y1="122" x2="831" y2="146"/>
+              <!-- Feedback taps -->
+              <path d="M790 122 L804 122 L804 235 L764 235"/>
+              <path d="M804 235 L804 267 L764 267"/>
+              <path d="M804 267 L804 299 L764 299"/>
+              <line x1="650" y1="235" x2="612" y2="235"/>
+              <line x1="650" y1="267" x2="612" y2="267"/>
+              <line x1="650" y1="299" x2="612" y2="299"/>
+              <line x1="410" y1="299" x2="266" y2="299"/>
+              <!-- Back to controller -->
+              <path d="M490 235 L68 235 L68 112 L114 112"/>
+              <path d="M490 267 L52 267 L52 126 L114 126"/>
+              <path d="M410 291 L36 291 L36 140 L114 140"/>
+            </g>
+          </svg>
+          <div class="diagram-caption">Figure 4.1 — Task 1 Simulink Closed-Loop Model (17 blocks). Click any block to inspect details below.</div>
+        </div>
+      </div>
+
+      <!-- TASK 2 SIMULINK DIAGRAM -->
+      <div class="tab-panel" id="simPanel2">
+        <div class="print-tab-heading">4.2 Simulink Diagram — Task 2 (task2_obstacle_avoidance.slx)</div>
+        <div class="diagram-box">
+          <svg viewBox="0 0 960 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Task 2 Simulink Block Diagram">
+            <rect x="10" y="10" width="320" height="170" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-dasharray="5,3"/>
+            <text x="22" y="27" font-size="10.5" font-weight="800" fill="#6d28d9">TASK 2 AVOID CONTROLLER (20 Hz /odom)</text>
+            <rect x="348" y="10" width="462" height="170" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-dasharray="5,3"/>
+            <text x="360" y="27" font-size="10.5" font-weight="800" fill="#1d4ed8">ROBOT PLANT SUBSYSTEM (Continuous ODE)</text>
+            <rect x="822" y="10" width="128" height="170" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5,3"/>
+            <text x="832" y="27" font-size="10.5" font-weight="800" fill="#475569">LOGGING SINKS</text>
+            <rect x="120" y="192" width="690" height="188" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-dasharray="5,3"/>
+            <text x="132" y="209" font-size="10.5" font-weight="800" fill="#047857">MULTI-RATE SENSORS &amp; PERCEPTION (30 Hz IMU / 20 Hz Odom / 10 Hz Cam &amp; Ultrasonic)</text>
+
+            <!-- Controller -->
+            <g class="svg-clickable" onclick="inspectBlock('Odom_Clock_20Hz', this)">
+              <rect x="20" y="50" width="80" height="30" rx="5" fill="#fff" stroke="#6d28d9" stroke-width="1.5"/>
+              <text x="60" y="69" text-anchor="middle" font-size="9.5" font-weight="700">Odom_Clock</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Task2_Avoid_Controller_20Hz', this)">
+              <rect x="116" y="42" width="150" height="122" rx="7" fill="#f3e8ff" stroke="#6d28d9" stroke-width="2"/>
+              <text x="191" y="92" text-anchor="middle" font-size="11" font-weight="800">Task2_Avoid_</text>
+              <text x="191" y="108" text-anchor="middle" font-size="11" font-weight="800">Controller_20Hz</text>
+              <text x="191" y="126" text-anchor="middle" font-size="9.5" fill="#6d28d9">7 inputs -&gt; v, w, done</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Stop_When_Done', this)">
+              <rect x="280" y="135" width="42" height="32" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+              <text x="301" y="155" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991b1b">STOP</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Log_Cmd', this)">
+              <rect x="280" y="34" width="42" height="28" rx="5" fill="#f1f5f9" stroke="#64748b"/>
+              <text x="301" y="52" text-anchor="middle" font-size="9" font-weight="700">LogCmd</text>
+            </g>
+
+            <!-- Plant -->
+            <g class="svg-clickable" onclick="inspectBlock('DiffDrive_Kinematics', this)">
+              <rect x="362" y="55" width="130" height="82" rx="7" fill="#dbeafe" stroke="#1d5fd6" stroke-width="1.8"/>
+              <text x="427" y="91" text-anchor="middle" font-size="11" font-weight="800">DiffDrive_</text>
+              <text x="427" y="107" text-anchor="middle" font-size="11" font-weight="800">Kinematics</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Robot_State_Integrator', this)">
+              <rect x="530" y="74" width="66" height="44" rx="6" fill="#fff" stroke="#1d5fd6" stroke-width="2"/>
+              <text x="563" y="101" text-anchor="middle" font-size="14" font-weight="800" fill="#1d5fd6">1/s</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('State_To_Pose_And_Odom', this)">
+              <rect x="636" y="55" width="154" height="82" rx="7" fill="#dbeafe" stroke="#1d5fd6" stroke-width="1.8"/>
+              <text x="713" y="91" text-anchor="middle" font-size="11" font-weight="800">State_To_Pose</text>
+              <text x="713" y="107" text-anchor="middle" font-size="11" font-weight="800">_And_Odom</text>
+            </g>
+
+            <!-- Sinks -->
+            <g class="svg-clickable" onclick="inspectBlock('Scope_Pose', this)">
+              <rect x="835" y="40" width="102" height="32" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+              <text x="886" y="60" text-anchor="middle" font-size="10.5" font-weight="700">Scope_Pose</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Log_Pose', this)">
+              <rect x="835" y="84" width="102" height="32" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+              <text x="886" y="104" text-anchor="middle" font-size="10.5" font-weight="700">Log_Pose</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Log_Odom', this)">
+              <rect x="835" y="128" width="102" height="32" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+              <text x="886" y="148" text-anchor="middle" font-size="10.5" font-weight="700">Log_Odom</text>
+            </g>
+
+            <!-- Sensors (5 rows) -->
+            <g class="svg-clickable" onclick="inspectBlock('IMU_ZOH_30Hz', this)">
+              <rect x="652" y="216" width="112" height="24" rx="5" fill="#fff" stroke="#14804a"/>
+              <text x="708" y="232" text-anchor="middle" font-size="9.5" font-weight="700">IMU_ZOH_30Hz</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('RT_IMU_to_20Hz', this)">
+              <rect x="468" y="216" width="132" height="24" rx="5" fill="#d1fae5" stroke="#14804a"/>
+              <text x="534" y="232" text-anchor="middle" font-size="9.5" font-weight="700">RT_IMU_to_20Hz</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Odom_ZOH_20Hz', this)">
+              <rect x="652" y="246" width="112" height="24" rx="5" fill="#fff" stroke="#14804a"/>
+              <text x="708" y="262" text-anchor="middle" font-size="9.5" font-weight="700">Odom_ZOH_20Hz</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Cam_ZOH_10Hz', this)">
+              <rect x="652" y="276" width="112" height="24" rx="5" fill="#fff" stroke="#14804a"/>
+              <text x="708" y="292" text-anchor="middle" font-size="9.5" font-weight="700">Cam_ZOH_10Hz</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Lane_Camera_Perception_10Hz', this)">
+              <rect x="425" y="276" width="190" height="24" rx="5" fill="#d1fae5" stroke="#14804a" stroke-width="1.6"/>
+              <text x="520" y="292" text-anchor="middle" font-size="9.5" font-weight="800">Lane_Camera_Perception_10Hz</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('RT_LaneErr_to_20Hz', this)">
+              <rect x="260" y="276" width="135" height="24" rx="5" fill="#d1fae5" stroke="#14804a"/>
+              <text x="327" y="292" text-anchor="middle" font-size="9.5" font-weight="700">RT_LaneErr/Val_20Hz</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Scan_ZOH_10Hz', this)">
+              <rect x="652" y="308" width="112" height="24" rx="5" fill="#fff" stroke="#14804a"/>
+              <text x="708" y="324" text-anchor="middle" font-size="9.5" font-weight="700">Scan_ZOH_10Hz</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Front_Ultrasonic_Perception_10Hz', this)">
+              <rect x="415" y="308" width="200" height="24" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+              <text x="515" y="324" text-anchor="middle" font-size="9.5" font-weight="800">Front_Ultrasonic_Perception_10Hz</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('RT_FrontDist_to_20Hz', this)">
+              <rect x="260" y="308" width="135" height="24" rx="5" fill="#d1fae5" stroke="#14804a"/>
+              <text x="327" y="324" text-anchor="middle" font-size="9.5" font-weight="700">RT_FrontDist_to_20Hz</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Log_FrontDist', this)">
+              <rect x="132" y="308" width="96" height="24" rx="5" fill="#f1f5f9" stroke="#64748b"/>
+              <text x="180" y="324" text-anchor="middle" font-size="9.5" font-weight="700">Log_FrontDist</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('Scan_Clock_10Hz', this)">
+              <rect x="460" y="344" width="130" height="24" rx="5" fill="#fff" stroke="#6d28d9"/>
+              <text x="525" y="360" text-anchor="middle" font-size="9.5" font-weight="700">Scan_Clock_10Hz</text>
+            </g>
+            <g class="svg-clickable" onclick="inspectBlock('RT_ScanClock_to_20Hz', this)">
+              <rect x="260" y="344" width="145" height="24" rx="5" fill="#d1fae5" stroke="#14804a"/>
+              <text x="332" y="360" text-anchor="middle" font-size="9.5" font-weight="700">RT_ScanClock_to_20Hz</text>
+            </g>
+
+            <!-- Wires -->
+            <g stroke="#334155" stroke-width="1.4" fill="none" marker-end="url(#sArr)">
+              <line x1="100" y1="65" x2="112" y2="65"/>
+              <line x1="266" y1="74" x2="358" y2="74"/>
+              <line x1="266" y1="98" x2="358" y2="98"/>
+              <path d="M266 151 L276 151"/>
+              <line x1="492" y1="96" x2="526" y2="96"/>
+              <line x1="596" y1="96" x2="632" y2="96"/>
+              <path d="M610 96 L610 162 L352 162 L352 120 L358 120"/>
+              <line x1="790" y1="72" x2="831" y2="56"/>
+              <line x1="790" y1="96" x2="831" y2="100"/>
+              <line x1="790" y1="120" x2="831" y2="144"/>
+              <!-- Sensor taps -->
+              <path d="M790 120 L804 120 L804 228 L768 228"/>
+              <path d="M804 228 L804 258 L768 258"/>
+              <path d="M804 258 L804 288 L768 288"/>
+              <path d="M804 288 L804 320 L768 320"/>
+              <line x1="652" y1="228" x2="604" y2="228"/>
+              <line x1="652" y1="288" x2="619" y2="288"/>
+              <line x1="425" y1="288" x2="399" y2="288"/>
+              <line x1="652" y1="320" x2="619" y2="320"/>
+              <line x1="415" y1="320" x2="399" y2="320"/>
+              <line x1="260" y1="320" x2="232" y2="320"/>
+              <line x1="460" y1="356" x2="409" y2="356"/>
+              <!-- Feedback into Task2 controller -->
+              <path d="M468 228 L86 228 L86 92 L112 92"/>
+              <path d="M652 258 L72 258 L72 106 L112 106"/>
+              <path d="M260 288 L56 288 L56 122 L112 122"/>
+              <path d="M260 326 L40 326 L40 138 L112 138"/>
+              <path d="M260 356 L24 356 L24 152 L112 152"/>
+            </g>
+          </svg>
+          <div class="diagram-caption">Figure 4.2 — Task 2 Simulink Closed-Loop Model (22 blocks). Click any block to inspect details below.</div>
+        </div>
+      </div>
+
+      <div class="inspector" id="blockInspector">
+        <strong>Simulink Block Inspector:</strong> Click any block in the Task 1 or Task 2 Simulink diagram above to view its exact Simulink library type, sample time, inputs, outputs, and role.
+      </div>
+
+      <h3 id="sec4-table">Complete Block-by-Block Reference (All 4 Subsystems)</h3>
+      <table>
+        <thead>
+          <tr><th>Subsystem</th><th>Exact Block Name</th><th>Model</th><th>Simulink Type &amp; Rate</th><th>Function / Use &amp; Port Signals</th></tr>
+        </thead>
+        <tbody>
+          <tr><td rowspan="3"><strong>1. Robot Plant</strong></td><td><code>DiffDrive_Kinematics</code></td><td>T1, T2</td><td>MATLAB Function (Cont.)</td><td><code>(v_cmd, w_cmd, state)</code> → <code>state_dot (6×1)</code>. Computes wheel speeds (<code>L=0.203, R=0.034</code>) and continuous pose + odom derivatives.</td></tr>
+          <tr><td><code>Robot_State_Integrator</code></td><td>T1, T2</td><td>Continuous Integrator</td><td>Integrates <code>state_dot</code> from <code>[0.28-0.059031; 0; 0; 0; 0; 0]</code>. Breaks feedback loop (zero algebraic loops).</td></tr>
+          <tr><td><code>State_To_Pose_And_Odom</code></td><td>T1, T2</td><td>MATLAB Function (Cont.)</td><td>Applies <code>+0.059031 m</code> rear-axle offset to recover <code>base_link</code> pose <code>[x;y;theta]</code>, encoder <code>odom</code>, and wrapped <code>imu_yaw</code>.</td></tr>
+
+          <tr><td rowspan="11"><strong>2. Multi-Rate Sensors &amp; Perception</strong></td><td><code>IMU_ZOH_30Hz</code></td><td>T1, T2</td><td>Zero-Order Hold (<code>1/30 s</code>)</td><td>Samples chassis yaw at exact 30 Hz Gazebo IMU frequency (<code>/imu/data</code>).</td></tr>
+          <tr><td><code>RT_IMU_to_10Hz</code> / <code>RT_IMU_to_20Hz</code></td><td>T1 / T2</td><td>Rate Transition (<code>0.1 / 0.05 s</code>)</td><td>Bridges 30 Hz IMU heading into the 10 Hz (T1) or 20 Hz (T2) controller cleanly.</td></tr>
+          <tr><td><code>Odom_ZOH_20Hz</code></td><td>T1, T2</td><td>Zero-Order Hold (<code>0.05 s</code>)</td><td>Samples wheel odometry at exact 20 Hz Gazebo DiffDrive frequency (<code>/odom</code>).</td></tr>
+          <tr><td><code>RT_Odom_to_10Hz</code></td><td>T1</td><td>Rate Transition (<code>0.1 s</code>)</td><td>Transfers 20 Hz odometry to 10 Hz Task 1 controller (Task 2 connects directly at 20 Hz).</td></tr>
+          <tr><td><code>Cam_ZOH_10Hz</code></td><td>T1, T2</td><td>Zero-Order Hold (<code>0.1 s</code>)</td><td>Triggers camera sampling at 10 Hz (<code>/lane_camera/image</code>).</td></tr>
+          <tr><td><code>Lane_Camera_Vision_10Hz</code> / <code>Perception_10Hz</code></td><td>T1 / T2</td><td>MATLAB Function (<code>0.1 s</code>)</td><td>Ray-traces 240-pixel scanline (<code>row=153</code>, plus 3D obstacle occlusion in T2) and runs exact <code>vision.py</code> pair detector → <code>[lane_error, valid]</code>.</td></tr>
+          <tr><td><code>RT_LaneErr_to_20Hz</code> &amp; <code>RT_LaneValid_to_20Hz</code></td><td>T2</td><td>Rate Transitions (<code>0.05 s</code>)</td><td>Transfers 10 Hz <code>/road/lane</code> outputs to 20 Hz Task 2 controller.</td></tr>
+          <tr><td><code>Scan_ZOH_10Hz</code></td><td>T2</td><td>Zero-Order Hold (<code>0.1 s</code>)</td><td>Triggers front ultrasonic sensor at 10 Hz (<code>/front_center/scan</code>).</td></tr>
+          <tr><td><code>Front_Ultrasonic_Perception_10Hz</code></td><td>T2</td><td>MATLAB Function (<code>0.1 s</code>)</td><td>Casts 9 narrow rays (<code>[-0.13,+0.13] rad</code>), filters <code>|angle|&lt;=0.07 rad</code>, outputs min range in <code>[0.05, 3.0] m</code> (<code>/road/front</code>).</td></tr>
+          <tr><td><code>RT_FrontDist_to_20Hz</code></td><td>T2</td><td>Rate Transition (<code>0.05 s</code>)</td><td>Transfers 10 Hz <code>/road/front</code> range to 20 Hz Task 2 controller.</td></tr>
+          <tr><td><code>Scan_Clock_10Hz</code> + <code>RT_ScanClock_to_20Hz</code></td><td>T2</td><td>Digital Clock + RT (<code>0.1→0.05 s</code>)</td><td>Passes 10 Hz scan timestamp so Task 2 increments <code>hits</code> strictly on new 10 Hz scans (exact ROS 2 callback parity).</td></tr>
+
+          <tr><td rowspan="4"><strong>3. Motion Controllers</strong></td><td><code>Sim_Clock_10Hz</code></td><td>T1</td><td>Digital Clock (<code>0.1 s</code>)</td><td>Supplies discrete timestamp <code>t</code> for <code>dt</code> calculation in Task 1.</td></tr>
+          <tr><td><code>Task1_BalancedRun_Controller_10Hz</code></td><td>T1</td><td>MATLAB Function (<code>0.1 s</code>)</td><td><code>(t, odom, heading, err, valid)</code> → <code>(v_cmd, w_cmd, done_out)</code>. Exact port of <code>task1_race_sprint.py</code>.</td></tr>
+          <tr><td><code>Odom_Clock_20Hz</code></td><td>T2</td><td>Digital Clock (<code>0.05 s</code>)</td><td>Supplies discrete 20 Hz timestamp <code>t</code> for <code>dt</code> calculation in Task 2.</td></tr>
+          <tr><td><code>Task2_Avoid_Controller_20Hz</code></td><td>T2</td><td>MATLAB Function (<code>0.05 s</code>)</td><td><code>(t, odom, theta, err, valid, dist, scan_t)</code> → <code>(v_cmd, w_cmd, done_out)</code>. Exact port of <code>task2_race.py</code>.</td></tr>
+
+          <tr><td rowspan="4"><strong>4. Stop, Log &amp; Scope Sinks</strong></td><td><code>Stop_When_Done</code></td><td>T1, T2</td><td>Stop Simulation</td><td>Ends Simulink simulation immediately when <code>done_out == 1</code> after finish braking.</td></tr>
+          <tr><td><code>Mux_Cmd</code> + <code>Log_Cmd</code></td><td>T1, T2</td><td>Mux + To Workspace</td><td>Combines <code>[v_cmd; w_cmd]</code> into <code>sim_cmd</code> timeseries in MATLAB workspace.</td></tr>
+          <tr><td><code>Log_Pose</code>, <code>Log_Odom</code>, <code>Log_LaneErr</code>/<code>FrontDist</code></td><td>T1, T2</td><td>To Workspace (Timeseries)</td><td>Logs true pose (<code>sim_pose</code>), encoder odom (<code>sim_odom</code>), and perception signals into <code>simOut</code>.</td></tr>
+          <tr><td><code>Scope_Pose</code></td><td>T1, T2</td><td>Simulink Scope</td><td>Interactive real-time waveform viewer inside Simulink showing <code>[x(t), y(t), theta(t)]</code>.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 5: COMPARISON TABLES -->
+    <section id="sec5">
+      <h2><span class="sec-num">5</span>Comparison Tables Explained</h2>
+
+      <h3>5.1 MATLAB vs. ROS 2 / Gazebo Benchmark Summary</h3>
+      <table>
+        <thead>
+          <tr><th>Task</th><th>Done</th><th>Cross (s)</th><th>Total (s)</th><th>ROS 2 Ref</th><th>Δ vs ROS 2</th><th>TapeClr</th><th>ObsClr</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Task 1 (Lane Following)</strong></td>
+            <td><span class="badge b-pass">PASS</span></td>
+            <td><strong>13.00 s</strong></td>
+            <td><strong>13.30 s</strong></td>
+            <td>13.4 s</td>
+            <td>-0.10 s (-0.7%)</td>
+            <td><strong>+7.59 cm</strong> (0 touches)</td>
+            <td>N/A</td>
+          </tr>
+          <tr>
+            <td><strong>Task 2 (Obstacle Avoidance)</strong></td>
+            <td><span class="badge b-pass">PASS</span></td>
+            <td><strong>15.85 s</strong></td>
+            <td><strong>16.55 s</strong></td>
+            <td>16.4 s</td>
+            <td>+0.15 s (+0.9%)</td>
+            <td><strong>+3.25 cm</strong> (0 touches)</td>
+            <td><strong>+21.02 cm</strong> (0 collisions)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Visual duration comparison bar chart -->
+      <div style="margin: 14px 0 16px;">
+        <div class="bar-row"><span>Task 1 — MATLAB</span><div class="bar-track"><div class="bar-fill" style="width:74%;background:#1d5fd6;"></div></div><strong>13.30 s</strong></div>
+        <div class="bar-row"><span>Task 1 — ROS 2 Ref</span><div class="bar-track"><div class="bar-fill" style="width:74.5%;background:#64748b;"></div></div><strong>13.40 s</strong></div>
+        <div class="bar-row"><span>Task 2 — MATLAB</span><div class="bar-track"><div class="bar-fill" style="width:92%;background:#6d28d9;"></div></div><strong>16.55 s</strong></div>
+        <div class="bar-row"><span>Task 2 — ROS 2 Ref</span><div class="bar-track"><div class="bar-fill" style="width:91.1%;background:#64748b;"></div></div><strong>16.40 s</strong></div>
+      </div>
+
+      <div class="two-col">
+        <div class="info-box">
+          <h4>How Timing Columns Are Calculated</h4>
+          <ul>
+            <li><strong><code>Cross (s)</code>:</strong> Interpolated time from first motion (<code>start_sim</code>) until <code>base_link</code> crosses <code>x = 10.0 m</code>. Task 1 accelerates <code>0→0.80 m/s</code> in <code>1.60 s</code> (<code>0.64 m</code>), then cruises <code>9.08 m</code> in <code>11.35 s</code> ≈ <code>13.00 s</code>.</li>
+            <li><strong><code>Total (s)</code> vs <code>ROS 2 Ref</code>:</strong> Includes finish-line braking (<code>3.8 m/s²</code> in T1, <code>1.0 m/s²</code> in T2). Reference values come from <code>Autonomous_Car_Run_Guide.docx</code> (Page 2). The tiny <strong>&lt;1% difference (0.10–0.15 s)</strong> is due to Gazebo's ODE caster/tire friction and bridge scheduling jitter.</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h4>How Clearance Columns Map to Section 7.2 Grading</h4>
+          <ul>
+            <li><strong><code>TapeClr</code>:</strong> Minimum distance from either wheel outer edge (<code>±11.5 cm</code>) to the inner edge of the outer black tapes (<code>±19.1 cm</code> in T1; <code>-19.1 / +59.1 cm</code> in T2). Section 7.2 deducts 1 mark per 3 wheel-tape touches — positive clearance (<code>+7.59 cm</code> / <code>+3.25 cm</code>) proves <strong>0 penalty points</strong>.</li>
+            <li><strong><code>ObsClr</code>:</strong> Minimum Euclidean clearance from robot chassis + wheels to both boxes (<code>+21.02 cm</code> = zero collisions).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 id="sec5-triggers">5.2 Task 2 Obstacle Trigger Verification Table</h3>
+      <table>
+        <thead>
+          <tr><th>Lane Change</th><th>Trigger Time</th><th>Robot Position</th><th>Measured Front Range</th><th>ROS 2 Run Guide Target</th><th>Target Lane</th><th>Switch Finished At</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Switch #1</strong> (Obs 1 at 4.0 m)</td>
+            <td>3.10 s</td>
+            <td><code>x = 2.10 m, y = 0.001 m</code></td>
+            <td><strong>1.65 m</strong></td>
+            <td>~1.65 m</td>
+            <td>Left (<code>y = +0.4 m</code>)</td>
+            <td><code>x = 3.27 m</code> (0.62 m before Obs 1)</td>
+          </tr>
+          <tr>
+            <td><strong>Switch #2</strong> (Obs 2 at 8.0 m)</td>
+            <td>9.50 s</td>
+            <td><code>x = 6.10 m, y = 0.403 m</code></td>
+            <td><strong>1.65 m</strong></td>
+            <td>~1.65 m</td>
+            <td>Right (<code>y = 0.0 m</code>)</td>
+            <td><code>x = 7.26 m</code> (0.63 m before Obs 2)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout amber">
+        <strong>Why 1.65 m when the threshold is 1.75 m?</strong> At <code>v = 0.80 m/s</code>, the first 10 Hz ultrasonic scan below <code>1.75 m</code> sets <code>hits = 1</code> near <code>1.73 m</code>. Exactly <code>0.10 s</code> later the car has moved <code>0.08 m</code> closer → <code>1.65 m</code> → <code>hits = 2</code> triggers the lane change! This matches the ROS 2 run guide to the exact centimeter.
+      </div>
+
+      <div class="keep-together">
+      <h3>5.3 Task 1 Ablation — Camera-Only (0.0) vs. Camera + IMU (0.65)</h3>
+      <p>With a <code>+5 cm</code> initial lateral offset (aligned at <code>0°</code> heading):</p>
+      <table>
+        <thead><tr><th>Mode</th><th><code>task1_imu_gain</code></th><th>Total Duration</th><th>Peak Heading Swing</th><th>Engineering Takeaway</th></tr></thead>
+        <tbody>
+          <tr><td>Camera-Only Baseline</td><td><code>0.00</code></td><td>13.30 s</td><td>2.75°</td><td>Higher yaw overshoot when aggressively recentering from large pixel error.</td></tr>
+          <tr><td><strong>Camera + IMU (Default)</strong></td><td><code>0.65</code></td><td>13.30 s</td><td><strong>2.22° (-19%)</strong></td><td>Continuous IMU damping stabilizes heading smoothly with zero speed penalty.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3 id="sec5-parity">5.4 Complete ROS 2 to MATLAB / Simulink Parity Reference</h3>
+      <table>
+        <thead><tr><th>Subsystem</th><th>ROS 2 / Gazebo Source</th><th>MATLAB File (.m)</th><th>Simulink Block (.slx)</th></tr></thead>
+        <tbody>
+          <tr><td>World &amp; Track</td><td><code>task1_corrected.sdf</code>, <code>task2_steering_test.sdf</code></td><td><code>config/robot_world_params.m</code></td><td>Embedded in Sensor MATLAB Functions</td></tr>
+          <tr><td>Kinematics &amp; Odom</td><td><code>gz::sim::systems::DiffDrive</code> (20 Hz)</td><td><code>models/diff_drive_step.m</code></td><td><code>DiffDrive_Kinematics</code> + <code>Integrator</code> + <code>Odom_ZOH_20Hz</code></td></tr>
+          <tr><td>Camera &amp; Vision</td><td><code>lane_camera</code> (10 Hz) + <code>control/vision.py</code></td><td><code>render_lane_camera.m</code> + <code>vision_observe_details.m</code></td><td><code>Cam_ZOH_10Hz</code> + <code>Lane_Camera_*_10Hz</code></td></tr>
+          <tr><td>Front Ultrasonic</td><td><code>front_center_range</code> (10 Hz) + <code>perception.py</code></td><td><code>sim_front_ultrasonic.m</code> + <code>perception_front_range.m</code></td><td><code>Scan_ZOH_10Hz</code> + <code>Front_Ultrasonic_Perception_10Hz</code></td></tr>
+          <tr><td>IMU Orientation</td><td><code>chassis_imu</code> (30 Hz, <code>/imu/data</code>)</td><td><code>sensors/sim_imu.m</code></td><td><code>IMU_ZOH_30Hz</code> + <code>RT_IMU_to_10Hz/20Hz</code></td></tr>
+          <tr><td>Task 1 &amp; 2 Control</td><td><code>task1_race_sprint.py</code> / <code>task2_race.py</code></td><td><code>task1_controller_step.m</code> / <code>task2_controller_step.m</code></td><td><code>Task1_BalancedRun_Controller_10Hz</code> / <code>Task2_Avoid_Controller_20Hz</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<script>
+  // Theme toggle
+  function toggleTheme() {
+    const html = document.documentElement;
+    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+  }
+
+  // Step accordions
+  function toggleStep(hdr) { hdr.parentElement.classList.toggle('open'); }
+  function toggleAllSteps(open) {
+    document.querySelectorAll('.step-card').forEach(c => c.classList.toggle('open', open));
+  }
+  function filterSteps() {
+    const q = document.getElementById('stepSearch').value.toLowerCase().trim();
+    document.querySelectorAll('.step-card').forEach(c => {
+      const text = (c.dataset.keywords + ' ' + c.innerText).toLowerCase();
+      c.style.display = (!q || text.includes(q)) ? '' : 'none';
+      if (q && text.includes(q)) c.classList.add('open');
+    });
+  }
+
+  // Mind Map Inspector
+  const mindInfo = {
+    root: '<strong>MCT443s Bonus Architecture:</strong> 21 modular MATLAB function files (.m) + 2 Simulink closed-loop models (.slx) replicating Gazebo Harmonic &amp; ROS 2 Jazzy identically.',
+    s1: '<strong>Step 1 (config/robot_world_params.m):</strong> Exact robot parameters (L=0.203 m, R=0.034 m, x_axle=-0.059 m), camera (240x180, hfov=1.2), 9-ray ultrasonic, tapes (0.018 m), obstacles (4 m &amp; 8 m), and all controller gains.',
+    s2: '<strong>Step 2 (models/):</strong> Differential-drive RK2 kinematics with rear-axle offset + encoder odometry (diff_drive_step.m) and exact CAD wheel/chassis clearance checker (wheel_and_body_geometry.m).',
+    s3: '<strong>Step 3 (sensors/):</strong> 10 Hz pinhole RGB camera renderer (with fast scanline-only mode), 10 Hz 9-ray ultrasonic proxy, and 30 Hz quaternion/yaw IMU.',
+    s4: '<strong>Step 4 (perception/):</strong> Line-for-line ports of control/vision.py (row 153 dark-run pair detector) and control/perception.py (|angle| &lt;= 0.07 rad minimum range filter).',
+    s5: '<strong>Step 5 (controllers/):</strong> Line-for-line ports of task1_race_sprint.py (10 Hz Camera+IMU + finish stretch) and task2_race.py (20 Hz odom, 10 Hz hits, 1.15 m cubic Hermite lane change, 0.89 m/s wheel limit).',
+    s6: '<strong>Step 6 (simulation/simulate_autonomous_car.m):</strong> 500 Hz physics master loop scheduling 30 Hz IMU, 20 Hz Odom, and 10 Hz Camera/Ultrasonic with 0.5x live playback pacing.',
+    s7: '<strong>Step 7 (visualization/ + runners):</strong> Live dashboard matching sensor_dashboard.py, Section 7 evaluator, 1-figure-per-task summary plots, and run_task1/run_task2/run_all_benchmarks.',
+    s8: '<strong>Step 8 (build_simulink_models.m + simulink/*.slx):</strong> Programmatically creates, wires, and saves task1_lane_following.slx (17 blocks) and task2_obstacle_avoidance.slx (22 blocks) using ode45.'
+  };
+  function selectMind(key, el) {
+    document.querySelectorAll('#sec2 .svg-clickable').forEach(g => g.classList.remove('svg-selected'));
+    el.classList.add('svg-selected');
+    document.getElementById('mindInspector').innerHTML = mindInfo[key] || '';
+  }
+
+  // Simulink Tabs & Block Inspector
+  function switchSimTab(task) {
+    document.getElementById('tabBtn1').classList.toggle('active', task === 1);
+    document.getElementById('tabBtn2').classList.toggle('active', task === 2);
+    document.getElementById('simPanel1').classList.toggle('active', task === 1);
+    document.getElementById('simPanel2').classList.toggle('active', task === 2);
+  }
+  const blockDocs = {
+    Sim_Clock_10Hz: '<strong>Sim_Clock_10Hz</strong> (Digital Clock, 0.1 s): Outputs discrete simulation time t into Task 1 controller for dt computation.',
+    Odom_Clock_20Hz: '<strong>Odom_Clock_20Hz</strong> (Digital Clock, 0.05 s): Outputs 20 Hz timestamp matching /odom callbacks into Task 2 controller.',
+    Task1_BalancedRun_Controller_10Hz: '<strong>Task1_BalancedRun_Controller_10Hz</strong> (MATLAB Function, 10 Hz): Exact Simulink port of task1_race_sprint.py. Inputs: (t, odom, heading, lane_error, image_valid). Outputs: (v_cmd, w_cmd, done_out).',
+    Task2_Avoid_Controller_20Hz: '<strong>Task2_Avoid_Controller_20Hz</strong> (MATLAB Function, 20 Hz): Exact Simulink port of task2_race.py with 10 Hz front hits tracking, 1.15 m cubic Hermite lane switching, and 0.89 m/s wheel speed saturation.',
+    Stop_When_Done: '<strong>Stop_When_Done</strong> (Stop Simulation Sink): Automatically halts Simulink as soon as done_out transitions from 0 to 1 after finish braking.',
+    Log_Cmd: '<strong>Mux_Cmd + Log_Cmd</strong> (Mux + To Workspace): Combines [v_cmd; w_cmd] and logs sim_cmd timeseries to MATLAB workspace.',
+    DiffDrive_Kinematics: '<strong>DiffDrive_Kinematics</strong> (MATLAB Function, Continuous): Converts (v_cmd, w_cmd) to wheel angular rates (L=0.203 m, R=0.034 m) and outputs 6x1 continuous derivatives [xA_dot; yA_dot; th_dot; xO_dot; yO_dot; thO_dot].',
+    Robot_State_Integrator: '<strong>Robot_State_Integrator</strong> (Continuous Integrator): Integrates 6x1 state from initial [0.28-0.059031; 0; 0; 0; 0; 0]. Breaks the closed loop so there are zero algebraic loops.',
+    State_To_Pose_And_Odom: '<strong>State_To_Pose_And_Odom</strong> (MATLAB Function, Continuous): Transforms rear-axle state forward by +0.059031 m to base_link pose [x; y; theta], encoder odom, and wrapped imu_yaw.',
+    Scope_Pose: '<strong>Scope_Pose</strong> (Simulink Scope): Live interactive waveform viewer displaying [x(t), y(t), theta(t)] inside Simulink.',
+    Log_Pose: '<strong>Log_Pose</strong> (To Workspace): Saves continuous true [x, y, theta] as sim_pose timeseries.',
+    Log_Odom: '<strong>Log_Odom</strong> (To Workspace): Saves encoder odometry [x_odom, y_odom, theta_odom] as sim_odom timeseries.',
+    Log_LaneErr: '<strong>Log_LaneErr</strong> (To Workspace): Saves 10 Hz camera lane error (320-normalized px) as sim_lane_err.',
+    Log_FrontDist: '<strong>Log_FrontDist</strong> (To Workspace): Saves 10 Hz front ultrasonic distance as sim_front_dist.',
+    IMU_ZOH_30Hz: '<strong>IMU_ZOH_30Hz</strong> (Zero-Order Hold, 1/30 s): Samples continuous chassis yaw at exact 30 Hz Gazebo IMU rate.',
+    RT_IMU_to_10Hz: '<strong>RT_IMU_to_10Hz</strong> (Rate Transition, OutPortSampleTime=0.1 s): Bridges 30 Hz IMU yaw into the 10 Hz Task 1 controller with zero artificial lag.',
+    RT_IMU_to_20Hz: '<strong>RT_IMU_to_20Hz</strong> (Rate Transition, OutPortSampleTime=0.05 s): Bridges 30 Hz IMU yaw into the 20 Hz Task 2 controller.',
+    Odom_ZOH_20Hz: '<strong>Odom_ZOH_20Hz</strong> (Zero-Order Hold, 0.05 s): Samples wheel odometry at exact 20 Hz Gazebo DiffDrive frequency.',
+    RT_Odom_to_10Hz: '<strong>RT_Odom_to_10Hz</strong> (Rate Transition, 0.1 s): Transfers 20 Hz odometry into the 10 Hz Task 1 controller.',
+    Cam_ZOH_10Hz: '<strong>Cam_ZOH_10Hz</strong> (Zero-Order Hold, 0.1 s): Triggers pinhole camera sampling at exact 10 Hz Gazebo rate.',
+    Lane_Camera_Vision_10Hz: '<strong>Lane_Camera_Vision_10Hz</strong> (MATLAB Function, 10 Hz): Ray-traces row 153 (240 px, single-lane tapes) and executes vision.py scanline detector -> [lane_error, image_valid].',
+    Lane_Camera_Perception_10Hz: '<strong>Lane_Camera_Perception_10Hz</strong> (MATLAB Function, 10 Hz): Ray-traces row 153 (2-lane tapes + 3D obstacle occlusion) and executes vision.py detector -> [lane_error, image_valid].',
+    RT_LaneErr_to_20Hz: '<strong>RT_LaneErr_to_20Hz &amp; RT_LaneValid_to_20Hz</strong> (Rate Transitions, 0.05 s): Bridge 10 Hz /road/lane outputs into the 20 Hz Task 2 controller.',
+    Scan_ZOH_10Hz: '<strong>Scan_ZOH_10Hz</strong> (Zero-Order Hold, 0.1 s): Triggers front ultrasonic ray-caster at 10 Hz.',
+    Front_Ultrasonic_Perception_10Hz: '<strong>Front_Ultrasonic_Perception_10Hz</strong> (MATLAB Function, 10 Hz): Casts 9 narrow rays [-0.13,+0.13] rad, filters |angle|&lt;=0.07 rad, outputs min obstacle distance in [0.05, 3.0] m.',
+    RT_FrontDist_to_20Hz: '<strong>RT_FrontDist_to_20Hz</strong> (Rate Transition, 0.05 s): Transfers 10 Hz /road/front distance to the 20 Hz Task 2 controller.',
+    Scan_Clock_10Hz: '<strong>Scan_Clock_10Hz</strong> (Digital Clock, 0.1 s): Emits 10 Hz scan timestamp so Task 2 increments hits strictly on new 10 Hz scans.',
+    RT_ScanClock_to_20Hz: '<strong>RT_ScanClock_to_20Hz</strong> (Rate Transition, 0.05 s): Transfers 10 Hz scan timestamp cleanly into the 20 Hz Task 2 controller.'
+  };
+  function inspectBlock(name, el) {
+    document.querySelectorAll('#sec4 .svg-clickable').forEach(g => g.classList.remove('svg-selected'));
+    el.classList.add('svg-selected');
+    document.getElementById('blockInspector').innerHTML = blockDocs[name] || name;
+  }
+
+  // Interactive 2D Track Replay (accurate piecewise kinematics matching verified simulation)
+  let replayTask = 2, replayPlaying = false, replayPct = 58, replayRaf = null, lastTs = 0;
+
+  function sampleTask(task, pct) {
+    const T = task === 1 ? 13.30 : 16.55;
+    const t = (pct / 100) * T;
+    if (task === 1) {
+      let x, v, state;
+      if (t <= 1.6) { v = 0.5 * t; x = 0.28 + 0.25 * t * t; state = 'Camera + IMU (Launch)'; }
+      else if (t <= 13.08) { v = 0.80; x = 0.92 + 0.80 * (t - 1.6); state = x >= 9.2 ? 'IMU finish stretch' : 'Camera + IMU Follow'; }
+      else { const tb = t - 13.08; v = Math.max(0, 0.80 - 3.8 * tb); x = 10.10 + 0.80 * tb - 1.9 * tb * tb; state = v > 0.01 ? 'Braking beyond finish' : 'Finished'; }
+      return { t, x: Math.min(10.21, x), y: 0, th: 0, v, front: Infinity, state };
+    } else {
+      // Exact verified Task 2 timeline: Switch 1 t=[3.10,5.80] x=[2.10,3.27], Switch 2 t=[9.50,12.20] x=[6.10,7.26], Finish x=10 at t=15.85, stop 16.55
+      let x = 0.28, y = 0, th = 0, v = 0.8, state = 'Camera lane following', front = Infinity;
+      if (t <= 1.6) { v = 0.5 * t; x = 0.28 + 0.25 * t * t; }
+      else if (t <= 3.10) { v = 0.80; x = 0.92 + 0.787 * (t - 1.6); }
+      else if (t <= 5.80) {
+        const u = (t - 3.10) / 2.70;
+        x = 2.10 + 1.17 * u;
+        y = 0.40 * u * u * (3 - 2 * u);
+        const slope = 0.40 * 6 * u * (1 - u) / 1.15;
+        th = Math.atan2(slope, 1);
+        v = 0.45; state = 'Changing lane -> Left';
+      } else if (t <= 9.50) {
+        const dt = t - 5.80;
+        v = Math.min(0.80, 0.45 + 0.5 * dt);
+        x = 3.27 + 2.83 * (dt / 3.70);
+        y = 0.40; state = 'Camera lane following (Left)';
+      } else if (t <= 12.20) {
+        const u = (t - 9.50) / 2.70;
+        x = 6.10 + 1.16 * u;
+        y = 0.40 * (1 - u * u * (3 - 2 * u));
+        const slope = -0.40 * 6 * u * (1 - u) / 1.15;
+        th = Math.atan2(slope, 1);
+        v = 0.45; state = 'Changing lane -> Right';
+      } else if (t <= 15.85) {
+        const dt = t - 12.20;
+        v = Math.min(0.80, 0.45 + 0.5 * dt);
+        x = 7.26 + 2.74 * (dt / 3.65);
+        y = 0.0; state = x >= 9.2 ? 'IMU finish stretch' : 'Camera lane following (Right)';
+      } else {
+        const dt = t - 15.85;
+        v = Math.max(0, 0.75 - 1.0 * dt);
+        x = 10.0 + 0.75 * dt - 0.5 * dt * dt;
+        y = 0.0; state = v > 0.01 ? 'Braking' : 'Finished';
+      }
+      // Compute approximate front range to Obs 1 or Obs 2
+      const sx = x + 0.1399;
+      if (Math.abs(y - 0.0) < 0.11 && sx < 3.89 && 3.89 - sx <= 3.0) front = 3.89 - sx;
+      if (Math.abs(y - 0.4) < 0.11 && sx < 7.89 && 7.89 - sx <= 3.0) front = Math.min(front, 7.89 - sx);
+      return { t, x: Math.min(10.30, x), y, th, v, front, state };
+    }
+  }
+
+  function renderReplay() {
+    const svg = document.getElementById('replaySvg');
+    const st = sampleTask(replayTask, replayPct);
+    const sx = x => 25 + (x / 10.6) * 870;
+    const sy = y => replayTask === 1 ? (92 - y * 220) : (132 - y * 155);
+    const scaleY = replayTask === 1 ? 220 : 155;
+    const scaleX = 870 / 10.6;
+
+    let html = '';
+    // Tapes
+    const tapes = replayTask === 1 ? [-0.20, 0.20] : [-0.20, 0.20, 0.60];
+    tapes.forEach(yt => {
+      html += `<rect x="${sx(0)}" y="${sy(yt) - 2}" width="${sx(10) - sx(0)}" height="4" fill="#111827"/>`;
+    });
+    // Lane centers
+    html += `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(10)}" y2="${sy(0)}" stroke="#334155" stroke-dasharray="5,5" stroke-width="1" opacity="0.45"/>`;
+    if (replayTask === 2) html += `<line x1="${sx(0)}" y1="${sy(0.4)}" x2="${sx(10)}" y2="${sy(0.4)}" stroke="#334155" stroke-dasharray="5,5" stroke-width="1" opacity="0.45"/>`;
+    // Finish line
+    html += `<line x1="${sx(10)}" y1="10" x2="${sx(10)}" y2="175" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="2"/>`;
+    html += `<text x="${sx(10) + 4}" y="22" font-size="10.5" font-weight="700" fill="#991b1b">Finish 10m</text>`;
+
+    // Full reference path trace
+    let pts = [];
+    for (let p = 0; p <= 100; p += 1) {
+      const sp = sampleTask(replayTask, p);
+      pts.push(`${sx(sp.x).toFixed(1)},${sy(sp.y).toFixed(1)}`);
+    }
+    html += `<polyline points="${pts.join(' ')}" fill="none" stroke="#1d5fd6" stroke-width="2.4" opacity="0.85"/>`;
+
+    // Obstacles & Trigger markers (Task 2)
+    if (replayTask === 2) {
+      [[4.0, 0.0, 'Obs 1 (4m)'], [8.0, 0.4, 'Obs 2 (8m)']].forEach(o => {
+        const ow = 0.22 * scaleX, oh = 0.18 * scaleY;
+        html += `<rect x="${sx(o[0]) - ow/2}" y="${sy(o[1]) - oh/2}" width="${ow}" height="${oh}" fill="#cc8038" stroke="#6b3e14" stroke-width="1.5"/>`;
+        html += `<text x="${sx(o[0])}" y="${sy(o[1]) - oh/2 - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="#451a03">${o[2]}</text>`;
+      });
+      [[2.10, 0.0, '1.65m'], [6.10, 0.4, '1.65m']].forEach(tr => {
+        html += `<circle cx="${sx(tr[0])}" cy="${sy(tr[1])}" r="4.5" fill="#facc15" stroke="#111"/>`;
+      });
+    }
+
+    // Ultrasonic beam cone (Task 2)
+    if (replayTask === 2) {
+      const rLen = isFinite(st.front) ? st.front : 3.0;
+      const ox = sx(st.x + 0.14 * Math.cos(st.th)), oy = sy(st.y + 0.14 * Math.sin(st.th));
+      const ex1 = sx(st.x + (0.14 + rLen) * Math.cos(st.th + 0.13)), ey1 = sy(st.y + (0.14 + rLen) * Math.sin(st.th + 0.13));
+      const ex2 = sx(st.x + (0.14 + rLen) * Math.cos(st.th - 0.13)), ey2 = sy(st.y + (0.14 + rLen) * Math.sin(st.th - 0.13));
+      html += `<polygon points="${ox},${oy} ${ex1},${ey1} ${ex2},${ey2}" fill="rgba(249,115,22,0.28)" stroke="#ea580c" stroke-width="1"/>`;
+    }
+
+    // Robot body + wheels
+    const rx = sx(st.x), ry = sy(st.y), deg = -st.th * 180 / Math.PI;
+    html += `<g transform="translate(${rx.toFixed(1)},${ry.toFixed(1)}) rotate(${deg.toFixed(1)})">
+      <rect x="-11" y="-13" width="24" height="26" rx="4" fill="#111827" stroke="#f8fafc" stroke-width="1.2"/>
+      <rect x="-9" y="-17" width="8" height="4" rx="1" fill="#22c55e"/>
+      <rect x="-9" y="13" width="8" height="4" rx="1" fill="#22c55e"/>
+      <polygon points="13,-5 17,0 13,5" fill="#38bdf8"/>
+    </g>`;
+
+    svg.innerHTML = html;
+    document.getElementById('replayTimeLbl').textContent = `t = ${st.t.toFixed(2)} s`;
+    document.getElementById('telState').textContent = st.state;
+    document.getElementById('telPose').textContent = `${st.x.toFixed(2)} m, ${st.y.toFixed(2)} m`;
+    document.getElementById('telSpeed').textContent = `${st.v.toFixed(2)} m/s`;
+    document.getElementById('telFront').textContent = replayTask === 1 ? 'N/A (Task 1)' : (isFinite(st.front) ? `${st.front.toFixed(2)} m` : '> 3.00 m');
+    document.getElementById('telClr').textContent = replayTask === 1 ? '7.59 cm tape clr' : '3.25 cm tape / 21 cm obs';
+  }
+
+  function setReplayTask(t) {
+    replayTask = t;
+    document.getElementById('replayT1Btn').classList.toggle('btn-primary', t === 1);
+    document.getElementById('replayT2Btn').classList.toggle('btn-primary', t === 2);
+    renderReplay();
+  }
+  function scrubReplay(v) {
+    replayPct = parseFloat(v);
+    renderReplay();
+  }
+  function toggleReplay() {
+    replayPlaying = !replayPlaying;
+    document.getElementById('playBtn').textContent = replayPlaying ? '⏸ Pause' : '▶ Play (0.5×)';
+    if (replayPlaying) {
+      if (replayPct >= 99.5) replayPct = 0;
+      lastTs = performance.now();
+      replayRaf = requestAnimationFrame(stepReplay);
+    } else if (replayRaf) {
+      cancelAnimationFrame(replayRaf);
+    }
+  }
+  function stepReplay(now) {
+    if (!replayPlaying) return;
+    const dtReal = (now - lastTs) / 1000;
+    lastTs = now;
+    const T = replayTask === 1 ? 13.30 : 16.55;
+    replayPct += (dtReal * 0.5 / T) * 100; // 0.5x slow motion!
+    if (replayPct >= 100) {
+      replayPct = 100;
+      replayPlaying = false;
+      document.getElementById('playBtn').textContent = '▶ Play (0.5×)';
+    }
+    document.getElementById('replaySlider').value = replayPct;
+    renderReplay();
+    if (replayPlaying) replayRaf = requestAnimationFrame(stepReplay);
+  }
+  renderReplay();
+</script>
+</body>
+</html>

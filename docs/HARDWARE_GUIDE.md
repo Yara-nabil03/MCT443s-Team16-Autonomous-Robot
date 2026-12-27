@@ -1,15 +1,15 @@
 # MCT443s Autonomous Mobile Robot — Final Integration, Deployment & Test Guide
 
 This guide covers the complete end-to-end hardware and software pipeline:
-- **Low-level controller (ESP32)**: `esp32_low_level/` (100 Hz 2-DOF PI+FF motors + encoders + MPU-6050 IMU + Core-0 ultrasonic + BLE dashboard + 20 Hz ROS 2 USB bridge)
+- **Low-level controller (ESP32)**: `hardware/esp32_low_level/` (100 Hz 2-DOF PI+FF motors + encoders + MPU-6050 IMU + Core-0 ultrasonic + BLE dashboard + 20 Hz ROS 2 USB bridge)
 - **High-level controller (Raspberry Pi 4, Ubuntu 24.04 + ROS 2 Jazzy)**: `ros2_ws/src/autonomous_lane/` (Pi Camera 5MP Rev 1.3 + adaptive black-tape lane detector + `esp32_bridge.py` + Task 1 & Task 2 controllers)
-- **Simulation & Bonus**: Gazebo Harmonic (`task1.launch.py` / `task2.launch.py`) + MATLAB/Simulink bonus (`matlab_simulink/`)
+- **Simulation & Bonus**: Gazebo Harmonic (`task1.launch.py` / `task2.launch.py`) + MATLAB/Simulink (`matlab_simulation/`) and Simscape Multibody (`robotauto_solid/`) bonus models
 
 ---
 
 ## Step 1 — Flash & Verify the ESP32 Low-Level Firmware
 
-1. Copy these files from `esp32_low_level/` into your Arduino sketch folder:
+1. Copy these files from `hardware/esp32_low_level/` into your Arduino sketch folder:
    - `esp32_low_level.ino`
    - `motor_driver.h`, `motor_driver.cpp`
    - `imu_mpu6050.h`, `imu_mpu6050.cpp`
@@ -23,7 +23,7 @@ This guide covers the complete end-to-end hardware and software pipeline:
    - `[INIT] MPU-6050 OK` and `[CAL] OK`
    - `[INIT] Ultrasonic OK`
    - `[INIT] BLE UART ready | Advertised as 'MCT443s-AMR'`
-4. *(Optional standalone check)* Open `esp32_low_level/bluetooth_dashboard.html` in Chrome/Edge, connect to **`MCT443s-AMR`**, lift the wheels off the floor, and verify both wheels spin forward on **FWD** and ultrasonic reacts to a hand/box.
+4. *(Optional standalone check)* Open `hardware/esp32_low_level/bluetooth_dashboard.html` in Chrome/Edge, connect to **`MCT443s-AMR`**, lift the wheels off the floor, and verify both wheels spin forward on **FWD** and ultrasonic reacts to a hand/box.
 
 ---
 

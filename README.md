@@ -35,10 +35,11 @@ We designed, simulated and built a small autonomous robot that drives on a 10 m 
 
 | Folder | What is inside |
 |---|---|
-| [ros2_ws](ros2_ws/src/autonomous_lane/) | ROS 2 package: lane detection, Task 1 and Task 2 controllers, ESP32 bridge, dashboard, Gazebo worlds and launch files |
-| [esp32_low_level](esp32_low_level/) | ESP32 program for the motors, encoders, IMU and ultrasonic, and a Bluetooth dashboard |
-| [solidworks_urdf](solidworks_urdf/robotauto_solid/) | Robot model exported from SolidWorks (URDF and 3D shapes) |
-| [matlab_simulink](matlab_simulink/) | MATLAB/Simulink 3D simulation of both tasks with sensor noise and filters (optional bonus part) |
+| [ros2_ws/src/autonomous_lane](ros2_ws/src/autonomous_lane/) | ROS 2 package: lane detection, Task 1 and Task 2 controllers, ESP32 bridge, dashboard, Gazebo worlds and launch files |
+| [robot_description](robot_description/robotauto_solid/) | Robot model exported from SolidWorks (URDF and 3D shapes) |
+| [hardware](hardware/esp32_low_level/) | ESP32 program for the motors, encoders, IMU and ultrasonic, and a Bluetooth dashboard |
+| [matlab_simulation](matlab_simulation/) | MATLAB model and Simulink models of Task 1 and Task 2, copied from the ROS 2 algorithms (bonus part) |
+| [robotauto_solid](robotauto_solid/) | Simscape Multibody 3D model with sensor noise, EKF and filters (bonus part) |
 | [docs](docs/) | Hardware guide and SolidWorks to ROS 2 guide |
 
 ### ROS 2 nodes and topics
@@ -46,12 +47,30 @@ We designed, simulated and built a small autonomous robot that drives on a 10 m 
 | Program | Job | Main topics |
 |---|---|---|
 | `pi_camera_node.py` | Sends the camera picture (real robot) | `/lane_camera/image` |
-| `perception.py` | Finds the lane and the distance to a box (Task 2; Task 1 reads the camera directly) | `/road/lane`, `/road/front` |
+| `perception.py` | Finds the lane, using the lane detector in `vision.py`, and the distance to a box (Task 2; Task 1 reads the camera directly) | `/road/lane`, `/road/front` |
 | `task1_race_sprint.py`, `task2_race.py` | Control the robot in Task 1 and Task 2 | `/cmd_vel` |
 | `esp32_bridge.py` | Connects ROS 2 to the ESP32 (real robot) | `/odom`, `/imu/data`, `/front_center/scan` |
 | `sensor_dashboard.py` | Shows the camera and sensor values live | reads the topics above |
 
 In the simulation, Gazebo replaces the camera node and the ESP32 bridge.
+
+## Simulation models
+
+| Model | What it is used for |
+|---|---|
+| Gazebo + ROS 2 | Runs the same control programs as the real robot |
+| MATLAB / Simulink | Fast tests of the lane detector and the controllers |
+| Simscape Multibody | 3D physics with noisy sensors and filters |
+
+## Results
+
+| Run | Task 1 | Task 2 |
+|---|---:|---:|
+| Gazebo + ROS 2 | 13.4 s | 16.4 s |
+| MATLAB / Simulink | 13.3 s | 16.6 s |
+| Real robot (competition run, timed by hand) | about 15 s | about 25 s |
+
+The real robot completed both tasks, passed both boxes and did not touch the outer tape. The Simscape results are in its [own README](robotauto_solid/README.md).
 
 ## How to run
 
@@ -90,8 +109,19 @@ Follow the [hardware guide](docs/HARDWARE_GUIDE.md). It covers uploading the ESP
 
 ### 3. MATLAB/Simulink
 
-Follow the [MATLAB/Simulink guide](matlab_simulink/README.md).
+In MATLAB, open the `matlab_simulation` folder and type:
+
+```matlab
+run_task1();
+run_task2();
+```
+
+More options and the Simulink models are in the [MATLAB/Simulink guide](matlab_simulation/README.md).
+
+### 4. Simscape Multibody (3D)
+
+Follow the [Simscape guide](robotauto_solid/README.md).
 
 ## Notes
 
-- `solidworks_urdf` is the original SolidWorks export, so its launch files are for ROS 1. The [SolidWorks to ROS 2 guide](docs/SolidWorks_to_ROS2_Guide.md) (in Arabic) explains how to convert such a package.
+- `robot_description` is the original SolidWorks export, so its launch files are for ROS 1. The [SolidWorks to ROS 2 guide](docs/SolidWorks_to_ROS2_Guide.md) (in Arabic) explains how to convert such a package.
